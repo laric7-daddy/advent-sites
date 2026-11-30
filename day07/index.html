@@ -3,82 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>День 7 — снежный лабиринт</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>День 7 — ледяной лабиринт</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1410;--card:#13241b;--gold:#e8c37a;--green:#3ddc84;--dim:#6f8f7d}
+:root{
+  --bg:#061420; --card:#0e2433; --card2:#0a1b27; --line:#1b3d52; --line2:#2b6079;
+  --ice:#7fe3ff; --ice2:#39a9d6; --gold:#ffd76a; --amber:#ffb347; --green:#3ddc84;
+  --magenta:#ff7eb0; --violet:#b39ddb; --red:#ff5f5f; --cream:#f6ecd8;
+  --ink:#e9f6ff; --dim:#7fa6bd; --wall1:#2e5f78; --wall2:#12303f; --floor:#0b2130;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:0 14px 46px;background:var(--bg);color:#eaf5ee;
-     font:16px/1.5 Manrope,sans-serif;overflow-x:hidden}
-.wrap{max-width:560px;margin:0 auto;position:relative;z-index:1}
-.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid #3a5a46;overflow:hidden}
-.bulb{width:9px;height:13px;border-radius:50% 50% 45% 45%;position:relative;margin-top:7px;flex:none;
- background:currentColor;transform-origin:top center;
- animation:sway 3s ease-in-out infinite alternate, glowblink 2s infinite}
-.bulb::before{content:"";position:absolute;top:-7px;left:3.5px;width:2px;height:7px;background:#3a5a46}
+html{scrollbar-color:var(--line2) #061420;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#061420;border-radius:9px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid #061420}
+::-webkit-scrollbar-thumb:hover{background:#3d8399}
+body{margin:0;padding:0 14px 52px;color:var(--ink);overflow-x:hidden;
+  background:radial-gradient(900px 460px at 18% -12%,#2b607944,transparent 62%),
+             radial-gradient(1000px 520px at 86% 6%,#ffb34714,transparent 58%),var(--bg);
+  font:16px/1.5 Manrope,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid var(--line2);overflow:hidden}
+.gbulb{width:9px;height:13px;border-radius:50% 50% 45% 45%;position:relative;margin-top:7px;flex:none;
+  background:currentColor;transform-origin:top center;animation:sway 3s ease-in-out infinite alternate,glowblink 2s infinite}
+.gbulb::before{content:"";position:absolute;top:-7px;left:3.5px;width:2px;height:7px;background:var(--line2)}
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes glowblink{0%,100%{filter:brightness(1);box-shadow:0 0 8px currentColor}50%{filter:brightness(.5);box-shadow:0 0 2px currentColor}}
-.flake{position:fixed;top:-12px;color:#cfe8da;opacity:.6;pointer-events:none;z-index:0;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.flake{position:fixed;top:-14px;color:#d7ecf7;opacity:.42;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(106vh) rotate(360deg)}}
 .back{color:var(--dim);font-size:13px;text-decoration:none}
-h1{font-family:Unbounded,sans-serif;font-size:22px;margin:12px 0 12px}
-h1 .gold{color:var(--gold)}
-.card{background:var(--card);border:1px solid #24402f;border-radius:16px;padding:16px;margin-bottom:12px}
-.rules{border-color:#3a5a46;background:#10241a}
-.rules b{color:var(--gold)}
-.rules ul{margin:6px 0 0;padding-left:18px;color:#bcd8c6;font-size:13.5px}
+.back:hover{color:var(--ice)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+h1{font-family:Unbounded,sans-serif;font-size:clamp(17px,4.4vw,22px);margin:0;line-height:1.25}
+h1 .gold{color:var(--ice)}
+.sndbtn{flex:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card);
+  color:var(--ink);font:600 13px Manrope,sans-serif;cursor:pointer;transition:.15s}
+.sndbtn:hover{border-color:var(--ice);color:var(--ice)}
+.sndbtn.off{color:var(--dim);border-color:var(--line)}
+.card{background:linear-gradient(165deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 10px 30px #0008}
+.rules{border-color:var(--line2);background:linear-gradient(165deg,#0f2c3d,#0a1b27)}
+.rules b{color:var(--ice)}
+.rules ul{margin:6px 0 0;padding-left:18px;color:#b9d8e8;font-size:13.5px}
 .rules li{margin-bottom:3px}
-.task{color:#bcd8c6;font-size:14px;margin:0 0 12px}
-.note{color:var(--dim);font-size:13px;text-align:center}
-#mz{width:100%;border-radius:12px;background:#0d1a13;touch-action:none;display:block}
-.dpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:12px auto 0}
-.dpad button{height:48px;border-radius:12px;border:1px solid #24402f;background:#1d5c38;
- color:#eaf5ee;font-size:20px;cursor:pointer}
-.dpad button:active{background:#227047}
+.task{color:#b9d8e8;font-size:14px;margin:0 0 12px}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.hud{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}
+.stat{display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;
+  border:1px solid var(--line);background:#0a1b27;min-width:70px}
+.stat i{font:700 10px/1 Manrope,sans-serif;letter-spacing:.12em;color:var(--dim);font-style:normal}
+.stat b{font:800 16px/1.2 Manrope,sans-serif;color:var(--ice)}
+.stat.g b{color:var(--green)}
+.stat.y b{color:var(--gold)}
+.stat.m b{color:var(--magenta)}
+.stat.d b{color:var(--red)}
+.stat b.bump{animation:bump .3s ease-out}
+@keyframes bump{0%{transform:scale(1.3);filter:brightness(1.6)}100%{transform:scale(1)}}
+.levels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.lv{min-width:48px;height:46px;padding:0 9px;border-radius:12px;border:1px solid var(--line);
+  background:#0a1b27;color:var(--dim);cursor:pointer;font:800 13px/1 Manrope,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.15s}
+.lv:hover:not(:disabled){border-color:var(--ice);color:var(--ice);transform:translateY(-2px)}
+.lv.cur{border-color:var(--ice);background:#123c4c;color:var(--ice);box-shadow:0 0 0 2px #7fe3ff22}
+.lv.done{border-color:var(--green);color:var(--green);background:#0f2e22}
+.lv:disabled{opacity:.35;cursor:not-allowed}
+.lv u{display:flex;gap:1.5px;text-decoration:none}
+.lv u s{width:4px;height:4px;border-radius:50%;background:#254a58;text-decoration:none}
+.lv u s.f{background:var(--gold);box-shadow:0 0 5px #ffd76a99}
+.lv em{font-style:normal;font-size:9px;opacity:.85}
+.stage{position:relative;border-radius:18px;padding:11px;border:1px solid var(--line2);
+  background:radial-gradient(120% 90% at 50% -10%,#123645,#04101a 72%);
+  box-shadow:0 16px 36px #000b,inset 0 1px 0 #ffffff10}
+.stage.win{animation:winp 1s ease-out}
+@keyframes winp{0%{box-shadow:0 16px 36px #000b}
+  45%{box-shadow:0 16px 46px #000b,inset 0 0 80px #7fe3ff44,0 0 50px #ffd76a44}
+  100%{box-shadow:0 16px 36px #000b}}
+.stage.shake{animation:shk .3s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.view{position:relative;margin:0 auto;border-radius:14px;overflow:hidden;background:#04101a;
+  box-shadow:inset 0 0 0 1px #ffffff14,inset 0 0 50px #000c}
+#maze{display:block;width:100%;touch-action:none;cursor:crosshair}
+#mini{position:absolute;right:9px;top:9px;width:96px;height:96px;border-radius:10px;
+  background:#04101acc;border:1px solid #2b607988;backdrop-filter:blur(3px);
+  box-shadow:0 6px 18px #000a;transition:opacity .25s,transform .25s}
+#mini.off{opacity:0;transform:scale(.85);pointer-events:none}
+.timerbar{position:absolute;left:9px;right:112px;top:9px;height:7px;border-radius:99px;
+  background:#04101acc;border:1px solid #2b607966;overflow:hidden}
+.timerbar i{display:block;height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--ice2),var(--ice),var(--gold));transition:width .5s linear}
+.timerbar.low i{background:linear-gradient(90deg,var(--amber),var(--red))}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:13px}
+.dpad button{height:46px;border-radius:12px;border:1px solid var(--line2);background:#0e2433;
+  color:var(--ice);font-size:18px;cursor:pointer;transition:.12s;
+  box-shadow:0 3px 9px #0007,inset 0 1px 0 #ffffff1f}
+.dpad button:hover:not(:disabled){border-color:var(--ice);transform:translateY(-1px)}
+.dpad button:active:not(:disabled){transform:scale(.94);background:#123c4c}
+.dpad button:disabled{opacity:.4;cursor:not-allowed}
 .dpad .sp{visibility:hidden}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+button.ghost{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:none;
+  color:var(--dim);font:600 12.5px Manrope,sans-serif;cursor:pointer;transition:.15s}
+button.ghost:hover:not(:disabled){border-color:var(--ice);color:var(--ice)}
+button.ghost.on{border-color:var(--green);color:var(--green);background:#0f2e22}
+button.ghost:disabled{opacity:.4;cursor:not-allowed}
+button.act{padding:11px 18px;border-radius:999px;border:none;cursor:pointer;font:800 13.5px Manrope,sans-serif;
+  background:linear-gradient(90deg,var(--ice),#c9f4ff);color:#052029;
+  box-shadow:0 4px 16px #7fe3ff2e;transition:.15s}
+button.act:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 7px 20px #7fe3ff44}
+button.act.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 16px #7fe3ff2e}50%{box-shadow:0 0 0 7px #7fe3ff22,0 4px 22px #7fe3ff66}}
+#msg{min-height:22px;margin-top:11px;font-size:13.5px;text-align:center;color:var(--dim)}
+#msg.ok{color:var(--green)}
+#msg.err{color:var(--red)}
+#msg.warn{color:var(--amber)}
+.ov{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:22px;text-align:center;background:#04101af2;backdrop-filter:blur(6px);border-radius:18px}
+.ov.on{display:flex;animation:fadein .32s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ov h3{font-family:Unbounded,sans-serif;font-size:18px;margin:0;color:var(--ice)}
+.ov p{margin:0;font-size:13px;color:#b9d8e8;max-width:340px}
+.stars{display:none;gap:8px;font-size:29px;line-height:1}
+.stars span{opacity:.22;transform:scale(.7);transition:.3s}
+.stars span.f{opacity:1;transform:scale(1);text-shadow:0 0 16px #ffd76a}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.badge{padding:5px 12px;border-radius:999px;border:1px solid var(--green);color:var(--green);
+  background:#0f2e22;font:700 12px Manrope,sans-serif}
 #riddle{font-size:16px;white-space:pre-wrap}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (max-width:430px){
+  .stat{min-width:58px;padding:6px 9px}
+  .stat b{font-size:15px}
+  .lv{min-width:42px;height:42px;font-size:12px}
+  #mini{width:78px;height:78px}
+  .timerbar{right:94px}
+  .dpad{grid-template-columns:repeat(3,52px)}
+  .dpad button{height:43px}
+}
 </style>
 </head>
 <body>
 <div class="garland" id="garland"></div>
 <div class="wrap">
 <a class="back" href="../">← календарь</a>
-<h1>День <span class="gold">7</span> · снежный лабиринт</h1>
+<div class="top">
+  <h1>День <span class="gold">7</span> · ледяной лабиринт</h1>
+  <button class="sndbtn" id="snd" type="button">🔊 Звук</button>
+</div>
 
 <div class="card rules">
   📜 <b>Как играть:</b> цель — разгадать головоломку и добыть загадку, а ответ принести боту: он выдаст подарок и фото тайника.
   <ul>
-    <li>Веди снеговика ⛄ к подарку 🎁 через снежные стены.</li>
-    <li>Управление: стрелки на клавиатуре, кнопки ниже или свайпы по лабиринту.</li>
-    <li>Сквозь стены нельзя. Дойдёшь до подарка — день откроет загадку ❄</li>
+    <li>Метель вырезала лабиринт во льду. Дед Мороз светит фонарём — видно только то, что рядом.</li>
+    <li>Веди его стрелками, WASD, свайпом по картинке или кнопками внизу. Удерживай — идёт подряд.</li>
+    <li>По пути лежат три снежинки: каждая даёт время и звезду. Подарок светится вдалеке — иди на огонёк.</li>
+    <li>Дойди до подарка, пока не растаяло время, и день откроет загадку 🎁</li>
   </ul>
 </div>
 
-<div id="game" class="card"></div>
-<div id="riddleCard" class="card" hidden>
-  <h3 id="rTitle" style="margin:0 0 8px;font-size:16px;color:var(--gold)"></h3>
+<div class="card">
+  <p class="task" id="lockMsg" hidden>День откроется 7 декабря в 19:00 🔒</p>
+  <div id="play">
+    <p class="task">Фонарь освещает пару шагов вокруг. Собери снежинки и найди подарок в глубине ледяного лабиринта.</p>
+    <div class="hud">
+      <div class="stat"><i>УРОВЕНЬ</i><b id="ln">1/5</b></div>
+      <div class="stat c"><i>СНЕЖИНКИ</i><b id="cr">0/3</b></div>
+      <div class="stat y"><i>ВРЕМЯ</i><b id="tm">00:00</b></div>
+      <div class="stat m"><i>ШАГИ</i><b id="st">0</b></div>
+      <div class="stat g"><i>ЗВЁЗДЫ</i><b id="ts">0/15</b></div>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="stage" id="stage">
+      <div class="view" id="view">
+        <canvas id="maze"></canvas>
+        <div class="timerbar" id="tbar"><i id="tfill"></i></div>
+        <canvas id="mini" width="192" height="192"></canvas>
+      </div>
+      <div class="ov" id="ov">
+        <h3 id="ovT"></h3>
+        <div class="stars" id="ovS"><span>★</span><span>★</span><span>★</span></div>
+        <p id="ovP"></p>
+        <div class="badges" id="ovB"></div>
+        <button class="act pulse" id="ovBtn" type="button">▶ Зажечь фонарь</button>
+      </div>
+    </div>
+    <div class="dpad">
+      <button class="sp" type="button" tabindex="-1"></button>
+      <button type="button" data-dx="0" data-dy="-1" aria-label="Вверх">▲</button>
+      <button class="sp" type="button" tabindex="-1"></button>
+      <button type="button" data-dx="-1" data-dy="0" aria-label="Влево">◀</button>
+      <button class="sp" type="button" tabindex="-1"></button>
+      <button type="button" data-dx="1" data-dy="0" aria-label="Вправо">▶</button>
+      <button class="sp" type="button" tabindex="-1"></button>
+      <button type="button" data-dx="0" data-dy="1" aria-label="Вниз">▼</button>
+      <button class="sp" type="button" tabindex="-1"></button>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="hint" type="button">💡 Подсказка · 2</button>
+      <button class="ghost on" id="mapBtn" type="button">🗺 Карта</button>
+      <button class="ghost" id="again" type="button">↻ Заново</button>
+    </div>
+    <div id="msg"></div>
+    <p class="note">Клавиатура: стрелки или WASD — шаг, H — подсказка, M — карта, R — заново. Свайп по лабиринту тоже ведёт Деда Мороза.</p>
+  </div>
+</div>
+
+<div class="card" id="riddleCard" hidden>
+  <h3 id="rTitle" style="margin:0 0 8px;font-size:16px;color:var(--ice)"></h3>
   <p id="riddle"></p>
   <p class="note">Отправь ответ боту в Telegram 🤖 Застрянешь — кнопка 💡 Подсказка у бота (раз в 2 минуты).</p>
 </div>
 </div>
+<canvas id="fx"></canvas>
 
 <script>
-/* ====== НАСТРОЙКИ ДНЯ ====== */
 const DAY = 7;
-const N = 11;
-const RIDDLE = "Молчит, но рассказывает; бумага, а живая. Откроешь — и ты уже не здесь.";
+const RIDDLE = "Луший подарок, для тех кто нанюхался марок, я бы конечно лучше послушал, но и понюхать не откажусь";
+const LEVELS = [
+  { n:6,  name:"Сугроб",   time:110 },
+  { n:8,  name:"Наст",     time:135 },
+  { n:10, name:"Торосы",   time:165 },
+  { n:12, name:"Вьюга",    time:200 },
+  { n:14, name:"Пурга",    time:240 }
+];
+const HUES = ["#7fe3ff","#ffd76a","#3ddc84","#ff7eb0","#b39ddb","#ffb347","#ff5f5f","#4dd0e1"];
+const PKEY = "advent_maze7_progress";
+const CELL = 34;
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const nowDate = new Date();
+const inDec = nowDate.getFullYear() === 2026 && nowDate.getMonth() === 11;
+const today = inDec ? nowDate.getDate() : 0;
+const PREP = nowDate < new Date(2026,11,1,19,0,0);
+const isOpenDay = q.has("all") || PREP || (inDec && (DAY < today || (DAY === today && nowDate.getHours() >= 19)));
+const isPast = !q.has("all") && (inDec && DAY < today);
+const daySolved = () => !!localStorage.getItem("advent_solved_" + DAY);
+const ri = n => (Math.random()*n)|0;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const fmt = s => String((Math.max(0,s)/60)|0).padStart(2,"0") + ":" + String(Math.max(0,s)%60).padStart(2,"0");
 
-/* ====== антураж ====== */
-const GC = ["#e74c3c","#f1c40f","#3498db","#e67e22","#9b59b6","#2ecc71","#ff7eb0"];
-for (let i = 0; i < 17; i++){
-  const b = document.createElement("span");
-  b.className = "bulb"; b.style.color = GC[i % GC.length];
-  b.style.animationDelay = (i*.17)+"s, "+(i*.23)+"s";
-  document.getElementById("garland").appendChild(b);
+function loadProg(){
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PKEY) || "null"); } catch(e){}
+  if (!p || typeof p !== "object") p = {};
+  if (typeof p.unlocked !== "number") p.unlocked = 0;
+  if (!p.stars) p.stars = {};
+  if (!p.best) p.best = {};
+  return p;
 }
-for (let i = 0; i < 12; i++){
+const prog = loadProg();
+const saveProg = () => localStorage.setItem(PKEY, JSON.stringify(prog));
+const totalStars = () => Object.values(prog.stars).reduce((a,b) => a+b, 0);
+
+for (let i=0;i<17;i++){
+  const b = document.createElement("span");
+  b.className = "gbulb";
+  b.style.color = HUES[i % HUES.length];
+  b.style.animationDelay = (i*0.17)+"s, "+(i*0.23)+"s";
+  $("garland").appendChild(b);
+}
+for (let i=0;i<13;i++){
   const f = document.createElement("div");
-  f.className = "flake"; f.textContent = "❄";
+  f.className = "flake";
+  f.textContent = "❄";
   f.style.left = Math.random()*100+"vw";
   f.style.fontSize = 8+Math.random()*9+"px";
   f.style.animationDuration = 7+Math.random()*8+"s";
@@ -86,106 +272,930 @@ for (let i = 0; i < 12; i++){
   document.body.appendChild(f);
 }
 
-/* ====== служебное ====== */
-const $ = id => document.getElementById(id);
-const q = new URLSearchParams(location.search);
-const now = new Date();
-const PREP = now < new Date(2026, 11, 1, 19, 0, 0); // режим подготовки: замки сняты
-const inDec = now.getFullYear() === 2026 && now.getMonth() === 11;
-const today = inDec ? now.getDate() : 0;
-const open = q.has("all") || PREP || (inDec && (DAY < today || (DAY === today && now.getHours() >= 19)));
-const past = !q.has("all") && (inDec && DAY < today);
-const solved = () => !!localStorage.getItem("advent_solved_" + DAY);
+let snd = localStorage.getItem("advent_snd") !== "0";
+let AC = null;
+function ac(){
+  if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); }
+  if (AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, ms, delay, vol, type){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime + (delay||0)/1000, e = ms/1000, v = vol || 0.12;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.008);
+  g.gain.setValueAtTime(v, t + Math.max(0.012, e - 0.03));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + e);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + e + 0.03);
+}
+function sweep(a, b, ms, vol, type){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime, d = ms/1000;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "triangle";
+  o.frequency.setValueAtTime(a, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30,b), t + d);
+  g.gain.setValueAtTime(vol || 0.11, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + d + 0.02);
+}
+function crunch(vol, cut, type){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const n = Math.floor(c.sampleRate*0.075);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i=0;i<n;i++) d[i] = (Math.random()*2-1)*Math.pow(1 - i/n, 3);
+  const s = c.createBufferSource(); s.buffer = buf;
+  const f = c.createBiquadFilter();
+  f.type = type || "highpass";
+  f.frequency.value = cut || 1600;
+  const g = c.createGain(); g.gain.value = vol || 0.09;
+  s.connect(f); f.connect(g); g.connect(c.destination);
+  s.start();
+}
+function paintSnd(){
+  const b = $("snd");
+  b.textContent = snd ? "🔊 Звук" : "🔇 Тихо";
+  b.classList.toggle("off", !snd);
+}
+$("snd").addEventListener("click", () => {
+  snd = !snd;
+  localStorage.setItem("advent_snd", snd ? "1" : "0");
+  paintSnd();
+  if (snd){ ac(); tone(880, 90, 0, 0.12); }
+});
+paintSnd();
+
+const fx = $("fx"), fctx = fx.getContext("2d");
+let parts = [], fxRun = false;
+function sizeFx(){
+  const r = Math.min(window.devicePixelRatio || 1, 2);
+  fx.width = innerWidth*r; fx.height = innerHeight*r;
+  fx.style.width = innerWidth+"px"; fx.style.height = innerHeight+"px";
+  fctx.setTransform(r,0,0,r,0,0);
+}
+sizeFx();
+addEventListener("resize", sizeFx);
+function spawn(p){
+  parts.push(p);
+  if (!fxRun){ fxRun = true; requestAnimationFrame(stepFx); }
+}
+function confetti(){
+  const cols = ["#7fe3ff","#ffd76a","#3ddc84","#ff7eb0","#b39ddb","#ffb347","#e9f6ff"];
+  for (let i=0;i<180;i++){
+    spawn({x:innerWidth/2 + (Math.random()-0.5)*240, y:innerHeight*0.34,
+      vx:(Math.random()-0.5)*8.5, vy:-Math.random()*9.5 - 2, g:0.22,
+      w:4 + Math.random()*6, h:3 + Math.random()*5,
+      a:Math.random()*6.28, va:(Math.random()-0.5)*0.3,
+      c:cols[ri(cols.length)], life:1, dec:0.007});
+  }
+}
+function stepFx(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  for (let i=0;i<parts.length;i++){
+    const p = parts[i];
+    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
+    fctx.globalAlpha = Math.max(0, p.life);
+    fctx.fillStyle = p.c;
+    p.a += p.va;
+    fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.a);
+    fctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    fctx.restore();
+  }
+  fctx.globalAlpha = 1;
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 50);
+  if (parts.length) requestAnimationFrame(stepFx);
+  else { fxRun = false; fctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+function makeMaze(n){
+  const W = n*2 + 1;
+  const grid = new Uint8Array(W*W).fill(1);
+  const at = (x,y) => y*W + x;
+  const seen = new Uint8Array(n*n);
+  const stack = [[0,0]];
+  seen[0] = 1;
+  grid[at(1,1)] = 0;
+  while (stack.length){
+    const cur = stack[stack.length-1];
+    const cx = cur[0], cy = cur[1];
+    const opts = [];
+    if (cy > 0 && !seen[(cy-1)*n + cx]) opts.push([cx, cy-1, 0, -1]);
+    if (cy < n-1 && !seen[(cy+1)*n + cx]) opts.push([cx, cy+1, 0, 1]);
+    if (cx > 0 && !seen[cy*n + cx-1]) opts.push([cx-1, cy, -1, 0]);
+    if (cx < n-1 && !seen[cy*n + cx+1]) opts.push([cx+1, cy, 1, 0]);
+    if (!opts.length){ stack.pop(); continue; }
+    const pick = opts[ri(opts.length)];
+    seen[pick[1]*n + pick[0]] = 1;
+    grid[at(cx*2+1 + pick[2], cy*2+1 + pick[3])] = 0;
+    grid[at(pick[0]*2+1, pick[1]*2+1)] = 0;
+    stack.push([pick[0], pick[1]]);
+  }
+  return { W:W, grid:grid };
+}
+function bfs(grid, W, sx, sy){
+  const dist = new Int32Array(W*W).fill(-1);
+  const prev = new Int32Array(W*W).fill(-1);
+  const start = sy*W + sx;
+  dist[start] = 0;
+  const queue = [start];
+  let head = 0;
+  while (head < queue.length){
+    const cur = queue[head++];
+    const x = cur % W, y = (cur/W)|0;
+    const nb = [[x+1,y],[x-1,y],[x,y+1],[x,y-1]];
+    for (let i=0;i<4;i++){
+      const nx = nb[i][0], ny = nb[i][1];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= W) continue;
+      const j = ny*W + nx;
+      if (grid[j] === 1 || dist[j] >= 0) continue;
+      dist[j] = dist[cur] + 1;
+      prev[j] = cur;
+      queue.push(j);
+    }
+  }
+  return { dist:dist, prev:prev };
+}
+function pathTo(prev, W, target){
+  const out = [];
+  let cur = target;
+  while (cur >= 0){
+    out.push([cur % W, (cur/W)|0]);
+    cur = prev[cur];
+  }
+  return out.reverse();
+}
 
 function showRiddle(fresh, extra){
-  $("game").innerHTML = "";
   $("riddleCard").hidden = false;
-  $("rTitle").textContent = (fresh ? "🎉 " + (extra || "Готово!") + " Вот загадка дня:" : "Загадка дня:");
+  $("rTitle").textContent = fresh ? "🎉 " + (extra || "Готово!") + " Вот загадка дня:" : "Загадка дня:";
   $("riddle").textContent = RIDDLE;
 }
 
-if (!open){
-  $("game").innerHTML = `<p class="task">День откроется 7 декабря в 19:00 🔒</p>`;
-}
-else if (!q.has("all") && (solved() || past)){
+if (!isOpenDay){
+  $("play").hidden = true;
+  $("lockMsg").hidden = false;
+} else if (!q.has("all") && (daySolved() || isPast)){
+  $("play").hidden = true;
+  $("lockMsg").hidden = false;
+  $("lockMsg").textContent = "Лабиринт уже пройден — подарок найден ✨ Ниже загадка дня.";
   showRiddle(false);
+} else {
+  startGame();
 }
-else {
-  /* генерация лабиринта (обход в глубину) */
-  const cells = Array.from({length: N*N}, () => ({w:[true,true,true,true], v:false}));
-  const stack = [0]; cells[0].v = true;
-  while (stack.length){
-    const cur = stack[stack.length-1];
-    const x = cur % N, y = (cur / N) | 0, nb = [];
-    if (y > 0     && !cells[cur-N].v) nb.push([cur-N, 0, 2]);
-    if (x < N-1   && !cells[cur+1].v) nb.push([cur+1, 1, 3]);
-    if (y < N-1   && !cells[cur+N].v) nb.push([cur+N, 2, 0]);
-    if (x > 0     && !cells[cur-1].v) nb.push([cur-1, 3, 1]);
-    if (!nb.length){ stack.pop(); continue; }
-    const [next, a, b] = nb[(Math.random()*nb.length)|0];
-    cells[cur].w[a] = false; cells[next].w[b] = false;
-    cells[next].v = true; stack.push(next);
+
+function startGame(){
+  const cv = $("maze"), ctx = cv.getContext("2d");
+  const mini = $("mini"), mctx = mini.getContext("2d");
+  const view = $("view"), stage = $("stage");
+  const setMsg = (t,c) => { const m = $("msg"); m.textContent = t; m.className = c || ""; };
+
+  let li = Math.min(prog.unlocked, LEVELS.length-1);
+  let n = 0, W = 0, grid = null, seen = null;
+  let px = 1, py = 1, vx = 1, vy = 1;
+  let exit = [1,1], crystals = [], collected = 0;
+  let steps = 0, left = 0, budget = 0, hints = 2, hintsUsed = 0;
+  let started = false, done = false, moving = false;
+  let camX = 0, camY = 0, camTX = 0, camTY = 0;
+  let vw = 0, vh = 0, dpr = 1;
+  let clock = null, holdT = null, hintT = null, winT = null, moveT = null;
+  let hintPath = [], hintUntil = 0;
+  let snow = [], bursts = [];
+  let showMap = true;
+  let last = 0, raf = null, tSec = 0;
+  let swipe = null;
+
+  function renderLevels(){
+    const host = $("levels");
+    host.textContent = "";
+    LEVELS.forEach((lv, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lv";
+      b.appendChild(document.createTextNode(String(i+1)));
+      const u = document.createElement("u");
+      const st = prog.stars[i] || 0;
+      for (let k=0;k<3;k++){
+        const s = document.createElement("s");
+        if (k < st) s.className = "f";
+        u.appendChild(s);
+      }
+      b.appendChild(u);
+      const em = document.createElement("em");
+      em.textContent = lv.n + "×" + lv.n;
+      b.appendChild(em);
+      b.title = lv.name;
+      b.disabled = i > prog.unlocked;
+      b.classList.toggle("cur", i === li);
+      b.classList.toggle("done", st > 0);
+      b.addEventListener("click", () => {
+        if (i > prog.unlocked || i === li) return;
+        li = i;
+        build();
+        tone(620, 70, 0, 0.07, "triangle");
+      });
+      host.appendChild(b);
+    });
   }
 
-  $("game").innerHTML = `<p class="task">Метель запутала все дорожки. Проведи снеговика к подарку!</p>
-    <canvas id="mz" width="440" height="440"></canvas>
-    <p class="note" id="st"></p>
-    <div class="dpad">
-      <button class="sp"></button><button data-d="0,-1">▲</button><button class="sp"></button>
-      <button data-d="-1,0">◀</button><button class="sp"></button><button data-d="1,0">▶</button>
-      <button class="sp"></button><button data-d="0,1">▼</button><button class="sp"></button>
-    </div>`;
+  function resize(){
+    const w = Math.min(view.clientWidth || 400, 460);
+    const h = w;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w*dpr);
+    cv.height = Math.round(h*dpr);
+    cv.style.height = h + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    vw = w; vh = h;
+    const mr = Math.min(window.devicePixelRatio || 1, 2);
+    const ms = mini.clientWidth || 96;
+    mini.width = Math.round(ms*mr);
+    mini.height = Math.round(ms*mr);
+    mctx.setTransform(mr,0,0,mr,0,0);
+    clampCam(true);
+  }
 
-  const cv = $("mz"), ctx = cv.getContext("2d"), C = cv.width / N;
-  let px = 0, py = 0, steps = 0, done = false;
+  function clampCam(instant){
+    const worldW = W*CELL, worldH = W*CELL;
+    camTX = worldW <= vw ? worldW/2 : clamp(vx*CELL + CELL/2, vw/2, worldW - vw/2);
+    camTY = worldH <= vh ? worldH/2 : clamp(vy*CELL + CELL/2, vh/2, worldH - vh/2);
+    if (instant){ camX = camTX; camY = camTY; }
+  }
 
-  const draw = () => {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.strokeStyle = "#cfe8da"; ctx.lineWidth = 2; ctx.lineCap = "round";
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
-      const w = cells[y*N+x].w, X = x*C, Y = y*C;
+  function reveal(){
+    const r = 3;
+    for (let dy=-r; dy<=r; dy++){
+      for (let dx=-r; dx<=r; dx++){
+        const x = px+dx, y = py+dy;
+        if (x < 0 || y < 0 || x >= W || y >= W) continue;
+        if (dx*dx + dy*dy > r*r + 1) continue;
+        seen[y*W + x] = 1;
+      }
+    }
+  }
+
+  function placeCrystals(){
+    const dead = [];
+    for (let y=1;y<W-1;y++){
+      for (let x=1;x<W-1;x++){
+        if (grid[y*W+x] === 1) continue;
+        if (x === 1 && y === 1) continue;
+        if (x === exit[0] && y === exit[1]) continue;
+        let open = 0;
+        if (grid[y*W+x+1] === 0) open++;
+        if (grid[y*W+x-1] === 0) open++;
+        if (grid[(y+1)*W+x] === 0) open++;
+        if (grid[(y-1)*W+x] === 0) open++;
+        if (open === 1) dead.push([x,y]);
+      }
+    }
+    for (let i=dead.length-1;i>0;i--){
+      const j = ri(i+1);
+      const t = dead[i]; dead[i] = dead[j]; dead[j] = t;
+    }
+    const picked = [];
+    dead.forEach(c => {
+      if (picked.length >= 3) return;
+      let ok = true;
+      picked.forEach(p => {
+        if (Math.abs(p[0]-c[0]) + Math.abs(p[1]-c[1]) < Math.max(4, n)) ok = false;
+      });
+      if (ok) picked.push(c);
+    });
+    let k = 0;
+    while (picked.length < 3 && k < dead.length){
+      const c = dead[k++];
+      if (picked.indexOf(c) < 0) picked.push(c);
+    }
+    return picked.slice(0,3).map(c => ({x:c[0], y:c[1], got:false, ph:Math.random()*6.28}));
+  }
+
+  function stopTimers(){
+    if (clock){ clearInterval(clock); clock = null; }
+    if (holdT){ clearInterval(holdT); holdT = null; }
+    if (hintT){ clearTimeout(hintT); hintT = null; }
+    if (winT){ clearTimeout(winT); winT = null; }
+    if (moveT){ clearTimeout(moveT); moveT = null; }
+  }
+
+  function hud(bump){
+    $("ln").textContent = (li+1) + "/" + LEVELS.length;
+    const c = $("cr");
+    c.textContent = collected + "/3";
+    if (bump){ c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+    $("tm").textContent = fmt(left);
+    $("tm").parentElement.classList.toggle("d", left <= 20);
+    $("st").textContent = steps;
+    $("ts").textContent = totalStars() + "/" + (LEVELS.length*3);
+    $("tfill").style.width = clamp(left/budget*100, 0, 100) + "%";
+    $("tbar").classList.toggle("low", left <= budget*0.25);
+    $("hint").textContent = "💡 Подсказка · " + hints;
+    $("hint").disabled = hints <= 0 || done || !started;
+    $("mapBtn").classList.toggle("on", showMap);
+    $("mapBtn").textContent = showMap ? "🗺 Карта" : "🗺 Карта выкл";
+    mini.classList.toggle("off", !showMap);
+    const pads = document.querySelectorAll(".dpad button[data-dx]");
+    for (let i=0;i<pads.length;i++) pads[i].disabled = done || !started;
+  }
+
+  function badge(text){
+    const s = document.createElement("span");
+    s.className = "badge";
+    s.textContent = text;
+    return s;
+  }
+  function overlay(on, title, text, btn, handler, stars, badges){
+    const ov = $("ov");
+    ov.classList.toggle("on", on);
+    if (!on) return;
+    $("ovT").textContent = title;
+    $("ovP").textContent = text;
+    const box = $("ovB");
+    box.textContent = "";
+    if (badges) badges.forEach(t => box.appendChild(badge(t)));
+    $("ovBtn").textContent = btn;
+    $("ovBtn").onclick = handler;
+    const s = $("ovS");
+    if (typeof stars === "number"){
+      s.style.display = "flex";
+      for (let k=0;k<3;k++){
+        s.children[k].classList.remove("f");
+        setTimeout(() => {
+          if (k < stars){
+            s.children[k].classList.add("f");
+            tone(880 + k*220, 120, 0, 0.12, "triangle");
+          }
+        }, 320 + k*230);
+      }
+    } else s.style.display = "none";
+  }
+
+  function build(){
+    stopTimers();
+    const lv = LEVELS[li];
+    n = lv.n;
+    const m = makeMaze(n);
+    W = m.W;
+    grid = m.grid;
+    seen = new Uint8Array(W*W);
+    px = 1; py = 1; vx = 1; vy = 1;
+    const search = bfs(grid, W, 1, 1);
+    let far = 1, best = -1;
+    for (let i=0;i<search.dist.length;i++){
+      if (search.dist[i] > best){ best = search.dist[i]; far = i; }
+    }
+    exit = [far % W, (far/W)|0];
+    crystals = placeCrystals();
+    collected = 0;
+    steps = 0;
+    budget = lv.time;
+    left = budget;
+    hints = 2;
+    hintsUsed = 0;
+    started = false;
+    done = false;
+    moving = false;
+    hintPath = [];
+    hintUntil = 0;
+    bursts = [];
+    snow = [];
+    for (let i=0;i<70;i++){
+      snow.push({x:Math.random()*W*CELL, y:Math.random()*W*CELL,
+        r:0.6 + Math.random()*1.8, vy:6 + Math.random()*16,
+        vx:(Math.random()-0.5)*6, a:0.1 + Math.random()*0.3});
+    }
+    reveal();
+    resize();
+    clampCam(true);
+    renderLevels();
+    hud();
+    setMsg("Уровень «" + lv.name + "»: " + n + "×" + n + " клеток, три снежинки, " + fmt(budget) + " времени.");
+    overlay(true, "Ледяной лабиринт · " + lv.name,
+      "Фонарь освещает пару шагов. Собери три снежинки — каждая даёт звезду и десять секунд. Подарок светится вдалеке: иди на огонёк, пока не растаяло время.",
+      "▶ Зажечь фонарь", () => {
+        ac();
+        started = true;
+        overlay(false);
+        hud();
+        startClock();
+        setMsg("Веди Деда Мороза стрелками, свайпом или кнопками 🔦");
+      });
+  }
+
+  function startClock(){
+    if (clock) clearInterval(clock);
+    clock = setInterval(() => {
+      if (!started || done) return;
+      left--;
+      hud();
+      if (left <= 10 && left > 0) tone(760, 60, 0, 0.07, "square");
+      if (left <= 0) lose();
+    }, 1000);
+  }
+
+  function tryMove(dx, dy){
+    if (!started || done || moving) return;
+    const nx = px + dx, ny = py + dy;
+    if (nx < 0 || ny < 0 || nx >= W || ny >= W || grid[ny*W + nx] === 1){
+      stage.classList.add("shake");
+      setTimeout(() => stage.classList.remove("shake"), 300);
+      crunch(0.07, 420, "lowpass");
+      setMsg("Туда лёд сплошной — попробуй другой поворот.", "err");
+      return;
+    }
+    moving = true;
+    px = nx; py = ny;
+    steps++;
+    reveal();
+    clampCam(false);
+    crunch(0.075, 2100);
+    tone(300 + ((nx+ny)%5)*26, 45, 0, 0.05, "triangle");
+    const c = crystals.find(k => !k.got && k.x === px && k.y === py);
+    if (c){
+      c.got = true;
+      collected++;
+      left = Math.min(budget, left + 10);
+      const wx = px*CELL + CELL/2, wy = py*CELL + CELL/2;
+      for (let i=0;i<20;i++){
+        const a = Math.random()*6.28, sp = 20 + Math.random()*70;
+        bursts.push({x:wx, y:wy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+          life:1, s:1 + Math.random()*2.4, c:"#7fe3ff"});
+      }
+      tone(1046, 130, 0, 0.12, "triangle");
+      tone(1568, 150, 0.08, 0.09, "sine");
+      hud(true);
+      setMsg("Снежинка собрана! +10 секунд · " + collected + " из 3", "ok");
+    } else {
+      hud();
+    }
+    if (px === exit[0] && py === exit[1]){
+      moveT = setTimeout(win, 150);
+      return;
+    }
+    moveT = setTimeout(() => { moving = false; moveT = null; }, 105);
+  }
+
+  function starsFor(){
+    let s = collected >= 3 ? 3 : collected === 2 ? 2 : 1;
+    if (hintsUsed > 0) s = Math.min(s, 2);
+    return s;
+  }
+
+  function win(){
+    done = true;
+    moving = false;
+    stopTimers();
+    stage.classList.add("win");
+    setTimeout(() => stage.classList.remove("win"), 1000);
+    const st = starsFor();
+    prog.stars[li] = Math.max(prog.stars[li] || 0, st);
+    const used = budget - left;
+    if (!prog.best[li] || used < prog.best[li]) prog.best[li] = used;
+    if (li + 1 > prog.unlocked) prog.unlocked = Math.min(li+1, LEVELS.length-1);
+    saveProg();
+    renderLevels();
+    hud(true);
+    confetti();
+    tone(660, 150, 0, 0.15);
+    tone(880, 150, 0.15, 0.15);
+    tone(1174, 190, 0.3, 0.15);
+    tone(1568, 330, 0.48, 0.14);
+    setMsg("✨ Подарок найден за " + steps + " шагов и " + fmt(used) + "!", "ok");
+    const lastLevel = li === LEVELS.length-1;
+    winT = setTimeout(() => {
+      winT = null;
+      const badges = [];
+      if (collected === 3) badges.push("Все снежинки");
+      if (hintsUsed === 0) badges.push("Без подсказок");
+      if (prog.best[li] === used) badges.push("Лучшее время");
+      if (lastLevel){
+        localStorage.setItem("advent_solved_" + DAY, new Date().toISOString());
+        overlay(true, "🎄 Лабиринт покорён!",
+          "Все пять льдов пройдены, звёзд " + totalStars() + "/15. Последний подарок найден за " + steps + " шагов. Дальше — загадка дня.",
+          "🎁 Открыть загадку", () => {
+            overlay(false);
+            showRiddle(true, "Все пять лабиринтов пройдены, звёзд " + totalStars() + "/15");
+            $("riddleCard").scrollIntoView({behavior:"smooth", block:"center"});
+          }, st, badges);
+      } else {
+        overlay(true, "«" + LEVELS[li].name + "» пройден!",
+          "Шагов " + steps + ", снежинок " + collected + " из 3, время " + fmt(used) + ". Дальше лёд глубже и ходов длиннее.",
+          "Следующий уровень →", () => { li++; build(); }, st, badges);
+      }
+    }, 900);
+  }
+
+  function lose(){
+    done = true;
+    moving = false;
+    stopTimers();
+    hud();
+    sweep(420, 80, 650, 0.15);
+    setMsg("Время растаяло. Фонарь погас.", "err");
+    overlay(true, "Фонарь погас",
+      "Время вышло: снежинок " + collected + " из 3, шагов " + steps + ". Лабиринт будет новый — снежинки дают по десять секунд, собирай их по пути.",
+      "↻ Ещё раз", build);
+  }
+
+  function drawGift(g, x, y, s, pulse){
+    g.save();
+    g.translate(x, y);
+    const halo = g.createRadialGradient(0, 0, 2, 0, 0, s*2.4);
+    halo.addColorStop(0, "rgba(255,215,106," + (0.34 + pulse*0.2) + ")");
+    halo.addColorStop(1, "rgba(255,215,106,0)");
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(0, 0, s*2.4, 0, 6.28); g.fill();
+    const w = s*1.5, h = s*1.2;
+    const box = g.createLinearGradient(-w/2, -h/2, w/2, h/2);
+    box.addColorStop(0, "#ff8a8a");
+    box.addColorStop(0.55, "#e0453c");
+    box.addColorStop(1, "#8f1f18");
+    g.fillStyle = box;
+    g.fillRect(-w/2, -h/2 + s*0.2, w, h);
+    g.fillStyle = "#ff9d9d";
+    g.fillRect(-w/2 - 2, -h/2, w + 4, s*0.42);
+    g.fillStyle = "#ffd76a";
+    g.fillRect(-s*0.16, -h/2, s*0.32, h + s*0.2);
+    g.fillRect(-w/2, -s*0.06, w, s*0.26);
+    g.beginPath();
+    g.ellipse(-s*0.34, -h/2 - s*0.1, s*0.3, s*0.2, -0.4, 0, 6.28);
+    g.fill();
+    g.beginPath();
+    g.ellipse(s*0.34, -h/2 - s*0.1, s*0.3, s*0.2, 0.4, 0, 6.28);
+    g.fill();
+    g.restore();
+  }
+
+  function drawCrystal(g, x, y, r, rot, alpha){
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot);
+    g.globalAlpha = alpha;
+    const halo = g.createRadialGradient(0, 0, 1, 0, 0, r*2.6);
+    halo.addColorStop(0, "rgba(127,227,255,0.4)");
+    halo.addColorStop(1, "rgba(127,227,255,0)");
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(0, 0, r*2.6, 0, 6.28); g.fill();
+    g.strokeStyle = "#dff6ff";
+    g.lineWidth = Math.max(1.2, r*0.22);
+    g.lineCap = "round";
+    for (let i=0;i<6;i++){
+      g.rotate(Math.PI/3);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -r);
+      g.moveTo(0, -r*0.6);
+      g.lineTo(r*0.3, -r*0.86);
+      g.moveTo(0, -r*0.6);
+      g.lineTo(-r*0.3, -r*0.86);
+      g.stroke();
+    }
+    g.fillStyle = "#7fe3ff";
+    g.beginPath(); g.arc(0, 0, r*0.24, 0, 6.28); g.fill();
+    g.restore();
+  }
+
+  function drawSanta(g, x, y, r, flick){
+    g.save();
+    g.translate(x, y);
+    const lamp = g.createRadialGradient(r*0.7, r*0.2, 1, r*0.7, r*0.2, r*5.2);
+    lamp.addColorStop(0, "rgba(255,201,110," + (0.4 + flick*0.16) + ")");
+    lamp.addColorStop(0.45, "rgba(255,179,71,0.14)");
+    lamp.addColorStop(1, "rgba(255,179,71,0)");
+    g.fillStyle = lamp;
+    g.beginPath(); g.arc(r*0.7, r*0.2, r*5.2, 0, 6.28); g.fill();
+    g.fillStyle = "rgba(0,0,0,0.4)";
+    g.beginPath(); g.ellipse(0, r*0.95, r*0.8, r*0.3, 0, 0, 6.28); g.fill();
+    const coat = g.createLinearGradient(-r, -r, r, r);
+    coat.addColorStop(0, "#ff6b5f");
+    coat.addColorStop(0.6, "#e0453c");
+    coat.addColorStop(1, "#8f1f18");
+    g.fillStyle = coat;
+    g.beginPath(); g.arc(0, r*0.18, r*0.82, 0, 6.28); g.fill();
+    g.fillStyle = "#f6ecd8";
+    g.beginPath(); g.arc(0, -r*0.34, r*0.52, 0, 6.28); g.fill();
+    g.fillStyle = "#ffd9c0";
+    g.beginPath(); g.arc(0, -r*0.46, r*0.34, 0, 6.28); g.fill();
+    g.fillStyle = "#e0453c";
+    g.beginPath();
+    g.moveTo(-r*0.52, -r*0.62);
+    g.lineTo(r*0.42, -r*0.78);
+    g.lineTo(r*0.1, -r*1.22);
+    g.closePath();
+    g.fill();
+    g.fillStyle = "#f6ecd8";
+    g.beginPath(); g.arc(r*0.12, -r*1.24, r*0.18, 0, 6.28); g.fill();
+    g.fillRect(-r*0.56, -r*0.68, r*1.05, r*0.16);
+    g.fillStyle = "#22303a";
+    g.beginPath(); g.arc(-r*0.14, -r*0.5, r*0.07, 0, 6.28); g.fill();
+    g.beginPath(); g.arc(r*0.14, -r*0.5, r*0.07, 0, 6.28); g.fill();
+    const lg = g.createRadialGradient(r*0.78, r*0.24, 0.5, r*0.78, r*0.24, r*0.42);
+    lg.addColorStop(0, "#fff6d8");
+    lg.addColorStop(0.5, "#ffd76a");
+    lg.addColorStop(1, "#c98f14");
+    g.fillStyle = lg;
+    g.beginPath(); g.arc(r*0.78, r*0.24, r*0.34, 0, 6.28); g.fill();
+    g.strokeStyle = "#8a6a2a";
+    g.lineWidth = Math.max(1, r*0.09);
+    g.beginPath(); g.arc(r*0.78, r*0.02, r*0.2, Math.PI, 0); g.stroke();
+    g.restore();
+  }
+
+  function render(dt, t){
+    if (!grid) return;
+    camX += (camTX - camX) * Math.min(1, dt*9);
+    camY += (camTY - camY) * Math.min(1, dt*9);
+    vx += (px - vx) * Math.min(1, dt*17);
+    vy += (py - vy) * Math.min(1, dt*17);
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const bg = ctx.createLinearGradient(0, 0, 0, vh);
+    bg.addColorStop(0, "#061826");
+    bg.addColorStop(1, "#030c14");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, vw, vh);
+
+    const ox = vw/2 - camX, oy = vh/2 - camY;
+    const x0 = Math.max(0, Math.floor((camX - vw/2)/CELL) - 1);
+    const x1 = Math.min(W-1, Math.ceil((camX + vw/2)/CELL) + 1);
+    const y0 = Math.max(0, Math.floor((camY - vh/2)/CELL) - 1);
+    const y1 = Math.min(W-1, Math.ceil((camY + vh/2)/CELL) + 1);
+    const flick = 0.5 + 0.5*Math.sin(t*3.1) + 0.12*Math.sin(t*11.3);
+
+    for (let y=y0;y<=y1;y++){
+      for (let x=x0;x<=x1;x++){
+        const dx = x - vx, dy = y - vy;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        const lit = clamp(1 - d/6.2, 0, 1) * (0.86 + flick*0.14);
+        const known = seen[y*W + x] === 1;
+        const base = known ? 0.2 : 0.045;
+        const l = clamp(base + lit*0.9, 0, 1.15);
+        const sx = ox + x*CELL, sy = oy + y*CELL;
+        if (grid[y*W + x] === 1){
+          const r = Math.round(20 + 30*l), gg = Math.round(48 + 60*l), b = Math.round(64 + 78*l);
+          ctx.fillStyle = "rgb(" + r + "," + gg + "," + b + ")";
+          ctx.fillRect(sx, sy, CELL, CELL);
+          if (l > 0.28){
+            ctx.fillStyle = "rgba(200,236,255," + (0.16*l) + ")";
+            ctx.fillRect(sx + 2, sy + 2, CELL - 4, 3);
+            ctx.fillStyle = "rgba(0,0,0," + (0.28*l) + ")";
+            ctx.fillRect(sx + 2, sy + CELL - 5, CELL - 4, 3);
+            ctx.strokeStyle = "rgba(127,227,255," + (0.1*l) + ")";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(sx + 0.5, sy + 0.5, CELL - 1, CELL - 1);
+          }
+        } else {
+          const r = Math.round(8 + 24*l), gg = Math.round(28 + 56*l), b = Math.round(40 + 70*l);
+          ctx.fillStyle = "rgb(" + r + "," + gg + "," + b + ")";
+          ctx.fillRect(sx, sy, CELL, CELL);
+          if (l > 0.3){
+            ctx.fillStyle = "rgba(223,246,255," + (0.05*l) + ")";
+            ctx.beginPath();
+            ctx.arc(sx + CELL*0.3, sy + CELL*0.32, CELL*0.1, 0, 6.28);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(sx + CELL*0.72, sy + CELL*0.68, CELL*0.07, 0, 6.28);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    const ex = ox + exit[0]*CELL + CELL/2, ey = oy + exit[1]*CELL + CELL/2;
+    const pulse = 0.5 + 0.5*Math.sin(t*2.2);
+    const beacon = ctx.createRadialGradient(ex, ey, 2, ex, ey, CELL*3.2);
+    beacon.addColorStop(0, "rgba(255,215,106," + (0.2 + pulse*0.12) + ")");
+    beacon.addColorStop(1, "rgba(255,215,106,0)");
+    ctx.fillStyle = beacon;
+    ctx.beginPath(); ctx.arc(ex, ey, CELL*3.2, 0, 6.28); ctx.fill();
+    if (seen[exit[1]*W + exit[0]] === 1 || Math.hypot(exit[0]-vx, exit[1]-vy) < 6.5){
+      drawGift(ctx, ex, ey, CELL*0.34, pulse);
+    }
+
+    crystals.forEach(c => {
+      if (c.got) return;
+      const known = seen[c.y*W + c.x] === 1;
+      const near = Math.hypot(c.x - vx, c.y - vy) < 6.5;
+      if (!known && !near) return;
+      const cx2 = ox + c.x*CELL + CELL/2, cy2 = oy + c.y*CELL + CELL/2;
+      const bob = Math.sin(t*2 + c.ph)*2;
+      drawCrystal(ctx, cx2, cy2 + bob, CELL*0.3, t*0.5 + c.ph, near ? 1 : 0.4);
+    });
+
+    if (hintUntil > t && hintPath.length){
+      const fade = clamp((hintUntil - t)/0.6, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.75*fade;
+      hintPath.forEach((p, i) => {
+        if (i % 2) return;
+        const hx = ox + p[0]*CELL + CELL/2, hy = oy + p[1]*CELL + CELL/2;
+        const rr = 3 + Math.sin(t*5 - i*0.35)*1.4;
+        ctx.fillStyle = "#ff7eb0";
+        ctx.beginPath(); ctx.arc(hx, hy, rr, 0, 6.28); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    snow.forEach(s => {
+      s.y += s.vy*dt;
+      s.x += s.vx*dt;
+      if (s.y > W*CELL) s.y = 0;
+      if (s.x < 0) s.x = W*CELL;
+      if (s.x > W*CELL) s.x = 0;
+      const sx = ox + s.x, sy = oy + s.y;
+      if (sx < -6 || sy < -6 || sx > vw+6 || sy > vh+6) return;
+      const dd = Math.hypot(s.x/CELL - vx, s.y/CELL - vy);
+      const a = s.a * clamp(1 - dd/7, 0.08, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = "#dff6ff";
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, 6.28); ctx.fill();
+    });
+    ctx.restore();
+
+    for (let i=bursts.length-1;i>=0;i--){
+      const p = bursts[i];
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      p.vy += 40*dt;
+      p.life -= dt*1.6;
+      if (p.life <= 0){ bursts.splice(i,1); continue; }
+      ctx.globalAlpha = clamp(p.life, 0, 1);
+      ctx.fillStyle = p.c;
       ctx.beginPath();
-      if (w[0]){ ctx.moveTo(X, Y);   ctx.lineTo(X+C, Y); }
-      if (w[1]){ ctx.moveTo(X+C, Y); ctx.lineTo(X+C, Y+C); }
-      if (w[2]){ ctx.moveTo(X, Y+C); ctx.lineTo(X+C, Y+C); }
-      if (w[3]){ ctx.moveTo(X, Y);   ctx.lineTo(X, Y+C); }
-      ctx.stroke();
+      ctx.arc(ox + p.x, oy + p.y, p.s, 0, 6.28);
+      ctx.fill();
     }
-    ctx.font = (C*.66)+"px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("🎁", (N-1+.5)*C, (N-1+.5)*C);
-    ctx.fillText("⛄", (px+.5)*C, (py+.5)*C);
-    $("st").textContent = "Шагов: " + steps;
-  };
+    ctx.globalAlpha = 1;
 
-  const move = (dx, dy) => {
-    if (done) return;
-    const w = cells[py*N+px].w;
-    if (dx ===  1 && w[1]) return;
-    if (dx === -1 && w[3]) return;
-    if (dy ===  1 && w[2]) return;
-    if (dy === -1 && w[0]) return;
-    px += dx; py += dy; steps++; draw();
-    if (px === N-1 && py === N-1){
-      done = true;
-      localStorage.setItem("advent_solved_" + DAY, new Date().toISOString());
-      setTimeout(() => showRiddle(true, `Путь найден за ${steps} шагов!`), 500);
+    drawSanta(ctx, ox + vx*CELL + CELL/2, oy + vy*CELL + CELL/2, CELL*0.36, flick);
+
+    const vig = ctx.createRadialGradient(vw/2, vh/2, vh*0.28, vw/2, vh/2, vh*0.78);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(2,8,14,0.72)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, vw, vh);
+
+    if (showMap) renderMini();
+  }
+
+  function renderMini(){
+    const size = mini.clientWidth || 96;
+    mctx.setTransform(mini.width/size, 0, 0, mini.height/size, 0, 0);
+    mctx.clearRect(0, 0, size, size);
+    mctx.fillStyle = "#04101a";
+    mctx.fillRect(0, 0, size, size);
+    const s = size/W;
+    for (let y=0;y<W;y++){
+      for (let x=0;x<W;x++){
+        if (!seen[y*W+x]) continue;
+        mctx.fillStyle = grid[y*W+x] === 1 ? "#1d3d4c" : "#4d8ba3";
+        mctx.fillRect(x*s, y*s, Math.ceil(s), Math.ceil(s));
+      }
     }
-  };
+    crystals.forEach(c => {
+      if (c.got || !seen[c.y*W + c.x]) return;
+      mctx.fillStyle = "#7fe3ff";
+      mctx.fillRect(c.x*s - 0.5, c.y*s - 0.5, Math.max(2, s+1), Math.max(2, s+1));
+    });
+    mctx.fillStyle = "#ffd76a";
+    mctx.fillRect(exit[0]*s - 1, exit[1]*s - 1, Math.max(3, s+2), Math.max(3, s+2));
+    mctx.fillStyle = "#ff5f5f";
+    mctx.beginPath();
+    mctx.arc(vx*s + s/2, vy*s + s/2, Math.max(2, s*0.9), 0, 6.28);
+    mctx.fill();
+    mctx.strokeStyle = "#2b607988";
+    mctx.lineWidth = 1;
+    mctx.strokeRect(0.5, 0.5, size-1, size-1);
+  }
 
+  function loop(ts){
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (ts - last)/1000 || 0);
+    last = ts;
+    tSec += dt;
+    render(dt, tSec);
+  }
+
+  function startHold(dx, dy){
+    tryMove(dx, dy);
+    if (holdT) clearInterval(holdT);
+    holdT = setInterval(() => {
+      if (done || !started){ clearInterval(holdT); holdT = null; return; }
+      tryMove(dx, dy);
+    }, 125);
+  }
+  function endHold(){
+    if (holdT){ clearInterval(holdT); holdT = null; }
+  }
+
+  document.querySelectorAll(".dpad button[data-dx]").forEach(b => {
+    const dx = Number(b.dataset.dx), dy = Number(b.dataset.dy);
+    b.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      ac();
+      if (done || !started) return;
+      b.setPointerCapture(e.pointerId);
+      startHold(dx, dy);
+    });
+    b.addEventListener("pointerup", endHold);
+    b.addEventListener("pointercancel", endHold);
+    b.addEventListener("pointerleave", endHold);
+  });
+  addEventListener("pointerup", endHold);
+
+  cv.addEventListener("pointerdown", e => {
+    if (done || !started) return;
+    ac();
+    swipe = {x:e.clientX, y:e.clientY, id:e.pointerId};
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointerup", e => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if (Math.abs(dx) > Math.abs(dy)) tryMove(dx > 0 ? 1 : -1, 0);
+    else tryMove(0, dy > 0 ? 1 : -1);
+  });
+  cv.addEventListener("pointercancel", () => { swipe = null; });
+
+  $("hint").addEventListener("click", () => {
+    if (hints <= 0 || done || !started) return;
+    hints--;
+    hintsUsed++;
+    const search = bfs(grid, W, px, py);
+    hintPath = pathTo(search.prev, W, exit[1]*W + exit[0]);
+    hintUntil = tSec + 3;
+    hud();
+    tone(1320, 110, 0, 0.1, "triangle");
+    tone(1760, 130, 0.1, 0.08, "sine");
+    setMsg("Розовая тропа показывает путь к подарку на три секунды 💡", "warn");
+  });
+  $("mapBtn").addEventListener("click", () => {
+    showMap = !showMap;
+    hud();
+    tone(showMap ? 880 : 460, 60, 0, 0.07, "square");
+    setMsg(showMap ? "Карта исследованных ходов включена." : "Карта скрыта — только фонарь и память.");
+  });
+  $("again").addEventListener("click", () => {
+    build();
+    sweep(420, 660, 180, 0.09);
+  });
+
+  const held = {};
   document.addEventListener("keydown", e => {
-    const m = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[e.key];
-    if (m){ e.preventDefault(); move(...m); }
+    if ($("ov").classList.contains("on")){
+      if (e.key === "Enter"){ e.preventDefault(); $("ovBtn").click(); }
+      return;
+    }
+    if (done || !started) return;
+    const map = {
+      ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0],
+      w:[0,-1], s:[0,1], a:[-1,0], d:[1,0],
+      W:[0,-1], S:[0,1], A:[-1,0], D:[1,0],
+      ц:[0,-1], ы:[0,1], ф:[-1,0], в:[1,0]
+    };
+    const dir = map[e.key];
+    if (dir){
+      e.preventDefault();
+      ac();
+      const k = dir.join(",");
+      if (held[k]) return;
+      held[k] = true;
+      startHold(dir[0], dir[1]);
+      return;
+    }
+    if (e.key === "h" || e.key === "H" || e.key === "р" || e.key === "Р"){ e.preventDefault(); $("hint").click(); return; }
+    if (e.key === "m" || e.key === "M" || e.key === "ь" || e.key === "Ь"){ e.preventDefault(); $("mapBtn").click(); return; }
+    if (e.key === "r" || e.key === "R" || e.key === "к" || e.key === "К"){ e.preventDefault(); $("again").click(); }
   });
-  document.querySelectorAll(".dpad button[data-d]").forEach(b =>
-    b.onclick = () => move(...b.dataset.d.split(",").map(Number)));
-  let tx = 0, ty = 0;
-  cv.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; });
-  cv.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-    Math.abs(dx) > Math.abs(dy) ? move(Math.sign(dx), 0) : move(0, Math.sign(dy));
+  document.addEventListener("keyup", e => {
+    const map = {
+      ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0],
+      w:[0,-1], s:[0,1], a:[-1,0], d:[1,0],
+      W:[0,-1], S:[0,1], A:[-1,0], D:[1,0],
+      ц:[0,-1], ы:[0,1], ф:[-1,0], в:[1,0]
+    };
+    const dir = map[e.key];
+    if (dir){ delete held[dir.join(",")]; endHold(); }
   });
-  draw();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden){ endHold(); for (const k in held) delete held[k]; }
+  });
+  addEventListener("resize", () => { if (grid) resize(); });
+
+  build();
+  last = performance.now();
+  raf = requestAnimationFrame(loop);
 }
 </script>
 </body>
