@@ -12,6 +12,7 @@
   --magenta:#ff7eb0; --violet:#b39ddb; --red:#ff5f5f; --ink:#e9f7ff; --dim:#7fa8b8;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scrollbar-color:var(--line2) #08131a;scrollbar-width:thin}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:#08131a;border-radius:9px}
@@ -78,7 +79,7 @@ h1 .gold{color:var(--gold)}
 .dmark{position:absolute;border:3px solid var(--green);border-radius:50%;pointer-events:none;
   box-shadow:0 0 12px #3ddc84aa,inset 0 0 10px #3ddc8433;animation:markin .4s cubic-bezier(.2,1.5,.4,1)}
 @keyframes markin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
-.dmark s{position:absolute;right:-8px;top:-10px;width:18px;height:18px;border-radius:50%;text-decoration:none;
+.dmark s{position:absolute;width:18px;height:18px;border-radius:50%;text-decoration:none;
   background:var(--green);color:#062018;font:800 10px/18px Manrope,sans-serif;text-align:center;
   box-shadow:0 2px 6px #0008}
 .dmiss{position:absolute;color:var(--red);font-weight:800;font-size:19px;transform:translate(-50%,-50%);
@@ -424,7 +425,7 @@ function demoScene(S, variant){
   g.beginPath();
   g.moveTo(0,S);
   g.lineTo(0,S*0.74);
-  g.bezierCurveTo(S*0.3,S*0.68,S*0.62,S*0.8,S,S*0.72);
+  g.bezierCurveTo(S*0.3,S*0.68,S*0.62,S*0.8,S*0.72);
   g.lineTo(S,S);
   g.closePath();
   g.fill();
@@ -440,8 +441,7 @@ function demoScene(S, variant){
     const z = ZONES[i];
     if (!z) return;
     const x = S*z[0]/100, y = S*z[1]/100;
-    const changed = variant;
-    const d = changed ? item.diff : "none";
+    const d = variant ? item.diff : "none";
     if (d === "gone") return;
     let r = R;
     if (d === "small") r = R*0.6;
@@ -568,24 +568,26 @@ function demoScene(S, variant){
 }
 
 function loadPair(cb){
-  let settled = false, loaded = 0;
-  const fail = () => {
+  let settled = false, loaded = 0, failed = false;
+  const finish = useDemo => {
     if (settled) return;
     settled = true;
-    cb({a:demoScene(900,false), b:demoScene(900,true)}, true);
+    if (useDemo) cb({a:demoScene(900,false), b:demoScene(900,true)}, true);
+    else cb({a:IMG_A, b:IMG_B}, false);
   };
   const ok = () => {
     loaded++;
-    if (loaded === 2 && !settled){
-      settled = true;
-      cb({a:IMG_A, b:IMG_B}, false);
-    }
+    if (loaded === 2 && !failed) finish(false);
+  };
+  const bad = () => {
+    failed = true;
+    finish(true);
   };
   const ia = new Image(), ib = new Image();
   ia.onload = ok; ib.onload = ok;
-  ia.onerror = fail; ib.onerror = fail;
+  ia.onerror = bad; ib.onerror = bad;
   ia.src = IMG_A; ib.src = IMG_B;
-  setTimeout(() => { if (!settled && loaded < 2) fail(); }, 6000);
+  setTimeout(() => { if (!settled) finish(loaded < 2); }, 12000);
 }
 
 function showRiddle(fresh, extra){
@@ -632,13 +634,22 @@ function buildEditor(){
         s.style.width = s.style.height = (z[2]*2) + "%";
         const lab = document.createElement("s");
         lab.textContent = String(i+1);
+        if (z[1] < 9){ lab.style.top = "auto"; lab.style.bottom = "-16px"; }
         s.appendChild(lab);
         w.appendChild(s);
       });
       $("out").value = JSON.stringify(zones);
       $("eCount").textContent = zones.length + " отметок";
     };
+    let press = null;
+    w.addEventListener("pointerdown", e => { press = {x:e.clientX, y:e.clientY, moved:false}; });
+    w.addEventListener("pointermove", e => {
+      if (press && Math.hypot(e.clientX-press.x, e.clientY-press.y) > 10) press.moved = true;
+    });
+    w.addEventListener("pointercancel", () => { press = null; });
     w.addEventListener("click", e => {
+      if (press && press.moved){ press = null; return; }
+      press = null;
       const r = w.getBoundingClientRect();
       zones.push([
         Number(((e.clientX-r.left)/r.width*100).toFixed(1)),
@@ -687,6 +698,7 @@ function buildGame(src, demo){
   const wA = $("wA"), wB = $("wB"), scA = $("scA"), scB = $("scB");
   const found = new Set();
   let misses = 0, hints = 3, over = false, zoom = 1, syncing = false, hintTimer = null;
+  let press = null;
   const setMsg = (t,c) => { const m = $("msg"); m.textContent = t; m.className = c || ""; };
 
   function setZoom(v, keepCenter){
@@ -735,6 +747,10 @@ function buildGame(src, demo){
     if (label !== undefined){
       const b = document.createElement("s");
       b.textContent = String(label);
+      if (z[0] > 86){ b.style.left = "-9px"; b.style.right = "auto"; }
+      else { b.style.right = "-9px"; b.style.left = "auto"; }
+      if (z[1] < 9){ b.style.bottom = "-10px"; b.style.top = "auto"; }
+      else { b.style.top = "-10px"; b.style.bottom = "auto"; }
       s.appendChild(b);
     }
     w.appendChild(s);
@@ -747,6 +763,8 @@ function buildGame(src, demo){
 
   function hit(e){
     if (over) return;
+    if (press && press.moved){ press = null; return; }
+    press = null;
     ac();
     const w = e.currentTarget;
     const r = w.getBoundingClientRect();
@@ -785,8 +803,17 @@ function buildGame(src, demo){
     hud();
     setMsg("Здесь одинаково. Сравни соседний участок на другом кадре.", "err");
   }
-  wA.addEventListener("click", hit);
-  wB.addEventListener("click", hit);
+
+  [wA, wB].forEach(w => {
+    w.addEventListener("pointerdown", e => {
+      press = {x:e.clientX, y:e.clientY, moved:false};
+    });
+    w.addEventListener("pointermove", e => {
+      if (press && Math.hypot(e.clientX-press.x, e.clientY-press.y) > 10) press.moved = true;
+    });
+    w.addEventListener("pointercancel", () => { press = null; });
+    w.addEventListener("click", hit);
+  });
 
   function win(){
     over = true;
