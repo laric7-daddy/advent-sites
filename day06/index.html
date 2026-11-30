@@ -4,87 +4,312 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>День 6 — колесо шифра</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1410;--card:#13241b;--gold:#e8c37a;--green:#3ddc84;--dim:#6f8f7d}
+:root{
+  --bg:#08131a; --card:#102430; --card2:#0b1a24; --line:#1d3b4a; --line2:#2e5c72;
+  --brass:#d9a63c; --brass2:#f4d78a; --brass3:#8a6a2a;
+  --green:#3ddc84; --ice:#7fe3ff; --amber:#ffb347; --red:#ff5f5f;
+  --magenta:#ff7eb0; --violet:#b39ddb; --cream:#f6ecd8;
+  --ink:#e9f4fa; --dim:#7fa3b5; --steel1:#31474f; --steel2:#132229;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:0 14px 46px;background:var(--bg);color:#eaf5ee;
-     font:16px/1.5 Manrope,sans-serif;overflow-x:hidden}
-.wrap{max-width:560px;margin:0 auto;position:relative;z-index:1}
-.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid #3a5a46;overflow:hidden}
-.bulb{width:9px;height:13px;border-radius:50% 50% 45% 45%;position:relative;margin-top:7px;flex:none;
- background:currentColor;transform-origin:top center;
- animation:sway 3s ease-in-out infinite alternate, glowblink 2s infinite}
-.bulb::before{content:"";position:absolute;top:-7px;left:3.5px;width:2px;height:7px;background:#3a5a46}
+html{scrollbar-color:var(--brass3) #08131a;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#08131a;border-radius:9px}
+::-webkit-scrollbar-thumb{background:var(--brass3);border-radius:9px;border:2px solid #08131a}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+body{margin:0;padding:0 14px 52px;color:var(--ink);overflow-x:hidden;
+  background:radial-gradient(900px 460px at 18% -12%,#2e5c7244,transparent 62%),
+             radial-gradient(1000px 520px at 86% 6%,#d9a63c1c,transparent 58%),var(--bg);
+  font:16px/1.5 Manrope,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:620px;margin:0 auto;position:relative;z-index:1}
+.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid var(--line2);overflow:hidden}
+.gbulb{width:9px;height:13px;border-radius:50% 50% 45% 45%;position:relative;margin-top:7px;flex:none;
+  background:currentColor;transform-origin:top center;animation:sway 3s ease-in-out infinite alternate,glowblink 2s infinite}
+.gbulb::before{content:"";position:absolute;top:-7px;left:3.5px;width:2px;height:7px;background:var(--line2)}
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes glowblink{0%,100%{filter:brightness(1);box-shadow:0 0 8px currentColor}50%{filter:brightness(.5);box-shadow:0 0 2px currentColor}}
-.flake{position:fixed;top:-12px;color:#cfe8da;opacity:.6;pointer-events:none;z-index:0;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.flake{position:fixed;top:-14px;color:#d7ecf7;opacity:.42;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(106vh) rotate(360deg)}}
 .back{color:var(--dim);font-size:13px;text-decoration:none}
-h1{font-family:Unbounded,sans-serif;font-size:22px;margin:12px 0 12px}
-h1 .gold{color:var(--gold)}
-.card{background:var(--card);border:1px solid #24402f;border-radius:16px;padding:16px;margin-bottom:12px}
-.rules{border-color:#3a5a46;background:#10241a}
-.rules b{color:var(--gold)}
-.rules ul{margin:6px 0 0;padding-left:18px;color:#bcd8c6;font-size:13.5px}
+.back:hover{color:var(--brass2)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+h1{font-family:Unbounded,sans-serif;font-size:clamp(17px,4.4vw,22px);margin:0;line-height:1.25}
+h1 .gold{color:var(--brass2)}
+.sndbtn{flex:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card);
+  color:var(--ink);font:600 13px Manrope,sans-serif;cursor:pointer;transition:.15s}
+.sndbtn:hover{border-color:var(--brass);color:var(--brass2)}
+.sndbtn.off{color:var(--dim);border-color:var(--line)}
+.card{background:linear-gradient(165deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 10px 30px #0008}
+.rules{border-color:var(--line2);background:linear-gradient(165deg,#12303c,#0b1a24)}
+.rules b{color:var(--brass2)}
+.rules ul{margin:6px 0 0;padding-left:18px;color:#bcd8e6;font-size:13.5px}
 .rules li{margin-bottom:3px}
-.task{color:#bcd8c6;font-size:14px;margin:0 0 12px}
-.note{color:var(--dim);font-size:13px}
-.enc{font-family:"Courier New",monospace;font-size:26px;letter-spacing:6px;color:var(--gold);
-     text-align:center;margin:10px 0 4px;text-shadow:0 0 12px #e8c37a33}
-.dec{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
-.lc{display:flex;flex-direction:column;align-items:center;gap:2px;width:34px}
-.lc b{font-family:"Courier New",monospace;font-size:18px;color:var(--dim)}
-.lc span{font-family:"Courier New",monospace;font-size:22px;font-weight:800;color:var(--green);
- width:34px;height:34px;display:flex;align-items:center;justify-content:center;
- border:1px solid #24402f;border-radius:8px;background:#0d1a13}
-.keyrow{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px}
-.keyrow input{width:70%}
-#shv{font-weight:800;color:var(--gold);min-width:24px;text-align:center}
+.task{color:#bcd8e6;font-size:14px;margin:0 0 12px}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.hud{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}
+.stat{display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;
+  border:1px solid var(--line);background:#0b1a24;min-width:70px}
+.stat i{font:700 10px/1 Manrope,sans-serif;letter-spacing:.12em;color:var(--dim);font-style:normal}
+.stat b{font:800 16px/1.2 Manrope,sans-serif;color:var(--brass2)}
+.stat.g b{color:var(--green)}
+.stat.c b{color:var(--ice)}
+.stat.m b{color:var(--magenta)}
+.stat b.bump{animation:bump .3s ease-out}
+@keyframes bump{0%{transform:scale(1.3);filter:brightness(1.6)}100%{transform:scale(1)}}
+.rounds{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.rd{min-width:48px;height:46px;padding:0 9px;border-radius:12px;border:1px solid var(--line);
+  background:#0b1a24;color:var(--dim);cursor:pointer;font:800 13px/1 Manrope,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.15s}
+.rd:hover:not(:disabled){border-color:var(--brass);color:var(--brass2);transform:translateY(-2px)}
+.rd.cur{border-color:var(--brass);background:#33280f;color:var(--brass2);box-shadow:0 0 0 2px #d9a63c22}
+.rd.done{border-color:var(--green);color:var(--green);background:#0f2e22}
+.rd:disabled{opacity:.35;cursor:not-allowed}
+.rd u{display:flex;gap:1.5px;text-decoration:none}
+.rd u s{width:4px;height:4px;border-radius:50%;background:#2a4553;text-decoration:none}
+.rd u s.f{background:var(--brass2);box-shadow:0 0 5px #f4d78a99}
+.rd em{font-style:normal;font-size:9px;opacity:.85}
+.stage{position:relative;border-radius:18px;padding:13px;border:1px solid var(--line2);
+  background:radial-gradient(120% 90% at 50% -10%,#1d3d4c,#050e14 72%);
+  box-shadow:0 16px 36px #000b,inset 0 1px 0 #ffffff10}
+.stage.win{animation:winp 1s ease-out}
+@keyframes winp{0%{box-shadow:0 16px 36px #000b}
+  45%{box-shadow:0 16px 46px #000b,inset 0 0 80px #d9a63c44,0 0 50px #ffd76a44}
+  100%{box-shadow:0 16px 36px #000b}}
+.stage.shake{animation:shk .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.ribbon{margin-bottom:11px}
+.rlabel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rlabel span{font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.16em;color:var(--dim)}
+.rlabel s{text-decoration:none;font:700 9.5px Manrope,sans-serif;color:var(--brass3)}
+.tiles{display:flex;flex-wrap:wrap;gap:4px}
+.tl{min-width:24px;height:31px;padding:0 5px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font:800 15px/1 Manrope,sans-serif;background:#0d1e28;color:var(--dim);
+  box-shadow:inset 0 0 0 1px #ffffff10;transition:.22s}
+.tl.space{min-width:11px;background:none;box-shadow:none}
+.tl.cipher{color:var(--brass3);background:#101f28;box-shadow:inset 0 0 0 1px #8a6a2a44}
+.tl.out{color:var(--cream);background:linear-gradient(180deg,#1c3742,#12262f);
+  box-shadow:inset 0 0 0 1px #2e5c7266}
+.tl.locked{background:linear-gradient(180deg,#ffb3d4,#c9407f);color:#2d0716;
+  box-shadow:0 0 12px #ff7eb066}
+.tl.word{box-shadow:inset 0 0 0 2px #3ddc8488,0 0 10px #3ddc8433;color:#d9ffe9}
+.tl.lit{background:linear-gradient(180deg,#ffe9a8,#d9a63c);color:#2a1f06;
+  box-shadow:0 0 16px #ffd76a88,inset 0 1px 0 #fff8dc;animation:tlit .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tlit{0%{transform:scale(.7) translateY(6px)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.wheelbox{position:relative;display:flex;justify-content:center;padding:4px 0 8px}
+#wheel{width:min(100%,330px);height:auto;display:block;touch-action:none;cursor:grab;
+  filter:drop-shadow(0 12px 26px #000b)}
+#wheel.drag{cursor:grabbing}
+#innerG{transform-box:view-box;transform-origin:160px 160px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.steprow{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);background:#0b1a24}
+.steprow span{font:700 10.5px Manrope,sans-serif;color:var(--dim);letter-spacing:.1em;white-space:nowrap}
+.steprow input[type=range]{flex:1;min-width:70px;accent-color:var(--brass)}
+.steprow b{font:800 13px Manrope,sans-serif;color:var(--brass2);min-width:30px;text-align:right}
+.mini{padding:9px 13px;border-radius:999px;border:1px solid var(--line2);background:#102430;color:var(--brass2);
+  font:800 14px Manrope,sans-serif;cursor:pointer;transition:.15s}
+.mini:hover:not(:disabled){border-color:var(--brass);transform:translateY(-1px)}
+.mini:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:none;
+  color:var(--dim);font:600 12.5px Manrope,sans-serif;cursor:pointer;transition:.15s}
+button.ghost:hover:not(:disabled){border-color:var(--brass);color:var(--brass2)}
+button.ghost:disabled{opacity:.4;cursor:not-allowed}
+button.act{padding:11px 18px;border-radius:999px;border:none;cursor:pointer;font:800 13.5px Manrope,sans-serif;
+  background:linear-gradient(90deg,var(--brass),var(--brass2));color:#2a1f06;
+  box-shadow:0 4px 16px #d9a63c33;transition:.15s}
+button.act:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 7px 20px #d9a63c55}
+button.act.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 16px #d9a63c33}50%{box-shadow:0 0 0 7px #d9a63c22,0 4px 22px #d9a63c66}}
+.analysis{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+.ahead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ahead h2{font-family:Unbounded,sans-serif;font-size:12px;margin:0;color:var(--brass2);letter-spacing:.06em}
+.ahead span{font:700 10px Manrope,sans-serif;color:var(--dim)}
+.bars{display:grid;gap:5px}
+.bar{display:flex;align-items:center;gap:8px}
+.bar b{width:20px;font:800 13px Manrope,sans-serif;color:var(--cream);text-align:center}
+.bar .track{flex:1;height:13px;border-radius:99px;background:#0b1a24;border:1px solid var(--line);
+  overflow:hidden;position:relative}
+.bar .fill{display:block;height:100%;border-radius:99px;background:var(--bc);
+  box-shadow:0 0 10px var(--bc);transition:width .4s ease}
+.bar .ref{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ice);
+  box-shadow:0 0 6px var(--ice)}
+.bar u{text-decoration:none;font:700 10.5px Manrope,sans-serif;color:var(--dim);min-width:52px;text-align:right}
+.alegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font:700 10px Manrope,sans-serif;color:var(--dim)}
+.alegend s{display:inline-block;width:14px;height:4px;border-radius:2px;text-decoration:none;margin-right:5px;vertical-align:middle}
+#msg{min-height:22px;margin-top:11px;font-size:13.5px;text-align:center;color:var(--dim)}
+#msg.ok{color:var(--green)}
+#msg.err{color:var(--red)}
+#msg.warn{color:var(--amber)}
+.ov{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:22px;text-align:center;background:#050e14f2;backdrop-filter:blur(6px);border-radius:18px}
+.ov.on{display:flex;animation:fadein .32s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ov h3{font-family:Unbounded,sans-serif;font-size:18px;margin:0;color:var(--brass2)}
+.ov p{margin:0;font-size:13px;color:#bcd8e6;max-width:340px}
+.stars{display:none;gap:8px;font-size:29px;line-height:1}
+.stars span{opacity:.22;transform:scale(.7);transition:.3s}
+.stars span.f{opacity:1;transform:scale(1);text-shadow:0 0 16px #ffd76a}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.badge{padding:5px 12px;border-radius:999px;border:1px solid var(--green);color:var(--green);
+  background:#0f2e22;font:700 12px Manrope,sans-serif}
+.answerWord{font-family:Unbounded,sans-serif;font-size:19px;color:var(--brass2);letter-spacing:.08em;
+  padding:8px 16px;border-radius:12px;border:1px solid var(--brass3);background:#241d0e;
+  box-shadow:0 0 20px #d9a63c33}
 #riddle{font-size:16px;white-space:pre-wrap}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (max-width:430px){
+  .stat{min-width:58px;padding:6px 9px}
+  .stat b{font-size:15px}
+  .rd{min-width:42px;height:42px;font-size:12px}
+  .tl{min-width:21px;height:28px;font-size:13px;padding:0 4px}
+  .steprow{min-width:100%}
+}
 </style>
 </head>
 <body>
 <div class="garland" id="garland"></div>
 <div class="wrap">
 <a class="back" href="../">← календарь</a>
-<h1>День <span class="gold">6</span> · колесо шифра</h1>
+<div class="top">
+  <h1>День <span class="gold">6</span> · колесо шифра</h1>
+  <button class="sndbtn" id="snd" type="button">🔊 Звук</button>
+</div>
 
 <div class="card rules">
   📜 <b>Как играть:</b> цель — разгадать головоломку и добыть загадку, а ответ принести боту: он выдаст подарок и фото тайника.
   <ul>
-    <li>Перед тобой перехваченная телеграмма Деда Мороза — буквы сдвинуты по алфавиту.</li>
-    <li>Крути ключ: нижний ряд букв будет поворачиваться вместе с ним.</li>
-    <li>Как только внизу соберётся осмысленное слово — телеграмма расшифрована, и день откроет загадку 🎁</li>
+    <li>Латунное колесо Цезаря: внешнее кольцо — буквы шифровки, внутреннее — буквы ответа.</li>
+    <li>Крути внутреннее кольцо пальцем или мышью, стрелками и ползунком — нижняя лента расшифровывается вживую.</li>
+    <li>Частотный анализ показывает самые частые буквы шифровки; голубая риска — норма для русского языка.</li>
+    <li>Как только лента сложится в осмысленную фразу, колесо зафиксируется и день откроет загадку 🎁</li>
   </ul>
 </div>
 
-<div id="game" class="card"></div>
-<div id="riddleCard" class="card" hidden>
-  <h3 id="rTitle" style="margin:0 0 8px;font-size:16px;color:var(--gold)"></h3>
+<div class="card">
+  <p class="task" id="lockMsg" hidden>День откроется 6 декабря в 19:00 🔒</p>
+  <div id="play">
+    <p class="task">Метель зашифровала послание сдвигом алфавита. Найди положение колеса, при котором текст читается.</p>
+    <div class="hud">
+      <div class="stat"><i>РАУНД</i><b id="rn">1/5</b></div>
+      <div class="stat"><i>ПОВОРОТЫ</i><b id="ro">0</b></div>
+      <div class="stat c"><i>ВРЕМЯ</i><b id="tm">00:00</b></div>
+      <div class="stat m"><i>ПОДСКАЗКИ</i><b id="hc">2</b></div>
+      <div class="stat g"><i>ЗВЁЗДЫ</i><b id="ts">0/15</b></div>
+    </div>
+    <div class="rounds" id="rounds"></div>
+    <div class="stage" id="stage">
+      <div class="ribbon">
+        <div class="rlabel"><span>ШИФРОВКА</span><s id="cipherLen"></s></div>
+        <div class="tiles" id="cipher"></div>
+      </div>
+      <div class="wheelbox">
+        <svg id="wheel" viewBox="0 0 320 320" aria-label="Колесо шифра"></svg>
+      </div>
+      <div class="ribbon">
+        <div class="rlabel"><span>РАСШИФРОВКА</span><s id="shiftLabel">сдвиг 0</s></div>
+        <div class="tiles" id="plain"></div>
+      </div>
+      <div class="ov" id="ov">
+        <h3 id="ovT"></h3>
+        <div class="stars" id="ovS"><span>★</span><span>★</span><span>★</span></div>
+        <p id="ovP"></p>
+        <div class="answerWord" id="ovWord" hidden></div>
+        <div class="badges" id="ovB"></div>
+        <button class="act pulse" id="ovBtn" type="button">▶ Начать</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="mini" id="prev" type="button" title="Против часовой">◀</button>
+      <div class="steprow"><span>СДВИГ</span><input type="range" id="slider" min="0" max="32" step="1" value="0"><b id="sv">0</b></div>
+      <button class="mini" id="next" type="button" title="По часовой">▶</button>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="freq" type="button">🎯 По частоте</button>
+      <button class="ghost" id="dict" type="button">🔤 Словарь · 3</button>
+      <button class="ghost" id="hint" type="button">💡 Подсказка · 2</button>
+      <button class="ghost" id="again" type="button">↻ Заново</button>
+    </div>
+    <div id="msg"></div>
+    <div class="analysis">
+      <div class="ahead"><h2>ЧАСТОТНЫЙ АНАЛИЗ</h2><span id="aNote">восемь самых частых букв шифровки</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="alegend">
+        <span><s style="background:#d9a63c"></s>частота в шифровке</span>
+        <span><s style="background:#7fe3ff"></s>норма русского языка</span>
+      </div>
+    </div>
+    <p class="note">Клавиатура: стрелки — поворот колеса, Home — сдвиг 0, F — по частоте, D — словарь, H — подсказка, R — заново.</p>
+  </div>
+</div>
+
+<div class="card" id="riddleCard" hidden>
+  <h3 id="rTitle" style="margin:0 0 8px;font-size:16px;color:var(--brass2)"></h3>
   <p id="riddle"></p>
   <p class="note">Отправь ответ боту в Telegram 🤖 Застрянешь — кнопка 💡 Подсказка у бота (раз в 2 минуты).</p>
 </div>
 </div>
+<canvas id="fx"></canvas>
 
 <script>
-/* ====== НАСТРОЙКИ ДНЯ ====== */
 const DAY = 6;
-const WORD = "МИШУРА";
-const SHIFT = 8;
-const RIDDLE = "Невидимые, но незабываемые: в флаконе, но не вода; исчезают, но остаются в памяти.";
+const RIDDLE = "С ними ты похожа на принцессу, которая любого сразит на повал";
+const ALPH = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+const L = ALPH.length;
+const STEP = 360/L;
+const ROUNDS = [
+  { text:"МИШУРА", name:"Блёстки" },
+  { text:"СНЕГУРОЧКА", name:"Внучка" },
+  { text:"ПОДАРОК ПОД ЁЛКОЙ", name:"Свёрток" },
+  { text:"ДЕД МОРОЗ ПРИНЁС СНЕГ", name:"Мороз" },
+  { text:"ЗИМНЯЯ СКАЗКА НАЧИНАЕТСЯ", name:"Финал" }
+];
+const REF = {"О":10.97,"Е":8.45,"А":8.01,"И":7.35,"Н":6.7,"Т":6.26,"С":5.47,"Р":4.73,"В":4.54,"Л":4.4};
+const DICT = new Set(["МИШУРА","СНЕГУРОЧКА","ПОДАРОК","ПОД","ЁЛКОЙ","ДЕД","МОРОЗ","ПРИНЁС","СНЕГ","ЗИМНЯЯ","СКАЗКА","НАЧИНАЕТСЯ","ЁЛКА","ЗИМА","ЧУДО","СНЕЖИНКА","ГИРЛЯНДА","ПОДАРОК","ПРАЗДНИК","ОГОНЬКИ","ВЕЧЕР","НОЧЬ","СКАЗКА","ЗВЕЗДА","ЛЕД","ИНЕЙ"]);
+const HUES = ["#ffd76a","#3ddc84","#7fe3ff","#ff7eb0","#b39ddb","#ffb347","#ff5f5f","#f4d78a"];
+const BAR_HUES = ["#d9a63c","#ffb347","#3ddc84","#7fe3ff","#b39ddb","#ff7eb0","#ff5f5f","#f4d78a"];
+const PKEY = "advent_cipher6_progress";
+const SVGNS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const nowDate = new Date();
+const inDec = nowDate.getFullYear() === 2026 && nowDate.getMonth() === 11;
+const today = inDec ? nowDate.getDate() : 0;
+const PREP = nowDate < new Date(2026,11,1,19,0,0);
+const isOpenDay = q.has("all") || PREP || (inDec && (DAY < today || (DAY === today && nowDate.getHours() >= 19)));
+const isPast = !q.has("all") && (inDec && DAY < today);
+const daySolved = () => !!localStorage.getItem("advent_solved_" + DAY);
+const ri = n => (Math.random()*n)|0;
+const fmt = s => String((s/60)|0).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+const idxOf = ch => ALPH.indexOf(ch);
+const mod = (v,m) => ((v % m) + m) % m;
 
-/* ====== антураж ====== */
-const GC = ["#e74c3c","#f1c40f","#3498db","#e67e22","#9b59b6","#2ecc71","#ff7eb0"];
-for (let i = 0; i < 17; i++){
-  const b = document.createElement("span");
-  b.className = "bulb"; b.style.color = GC[i % GC.length];
-  b.style.animationDelay = (i*.17)+"s, "+(i*.23)+"s";
-  document.getElementById("garland").appendChild(b);
+function loadProg(){
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PKEY) || "null"); } catch(e){}
+  if (!p || typeof p !== "object") p = {};
+  if (typeof p.unlocked !== "number") p.unlocked = 0;
+  if (!p.stars) p.stars = {};
+  if (!p.best) p.best = {};
+  return p;
 }
-for (let i = 0; i < 12; i++){
+const prog = loadProg();
+const saveProg = () => localStorage.setItem(PKEY, JSON.stringify(prog));
+const totalStars = () => Object.values(prog.stars).reduce((a,b) => a+b, 0);
+
+for (let i=0;i<17;i++){
+  const b = document.createElement("span");
+  b.className = "gbulb";
+  b.style.color = HUES[i % HUES.length];
+  b.style.animationDelay = (i*0.17)+"s, "+(i*0.23)+"s";
+  $("garland").appendChild(b);
+}
+for (let i=0;i<13;i++){
   const f = document.createElement("div");
-  f.className = "flake"; f.textContent = "❄";
+  f.className = "flake";
+  f.textContent = "❄";
   f.style.left = Math.random()*100+"vw";
   f.style.fontSize = 8+Math.random()*9+"px";
   f.style.animationDuration = 7+Math.random()*8+"s";
@@ -92,57 +317,696 @@ for (let i = 0; i < 12; i++){
   document.body.appendChild(f);
 }
 
-/* ====== служебное ====== */
-const $ = id => document.getElementById(id);
-const q = new URLSearchParams(location.search);
-const now = new Date();
-const PREP = now < new Date(2026, 11, 1, 19, 0, 0); // режим подготовки: замки сняты
-const inDec = now.getFullYear() === 2026 && now.getMonth() === 11;
-const today = inDec ? now.getDate() : 0;
-const open = q.has("all") || PREP || (inDec && (DAY < today || (DAY === today && now.getHours() >= 19)));
-const past = !q.has("all") && (inDec && DAY < today);
-const solved = () => !!localStorage.getItem("advent_solved_" + DAY);
+let snd = localStorage.getItem("advent_snd") !== "0";
+let AC = null;
+function ac(){
+  if (!AC){ const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); }
+  if (AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, ms, delay, vol, type){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime + (delay||0)/1000, e = ms/1000, v = vol || 0.12;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.008);
+  g.gain.setValueAtTime(v, t + Math.max(0.012, e - 0.03));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + e);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + e + 0.03);
+}
+function sweep(a, b, ms, vol, type){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const t = c.currentTime, d = ms/1000;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "triangle";
+  o.frequency.setValueAtTime(a, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30,b), t + d);
+  g.gain.setValueAtTime(vol || 0.11, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + d + 0.02);
+}
+function detent(){
+  if (!snd) return;
+  const c = ac(); if (!c) return;
+  const n = Math.floor(c.sampleRate*0.045);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i=0;i<n;i++) d[i] = (Math.random()*2-1)*Math.pow(1 - i/n, 3.2);
+  const s = c.createBufferSource(); s.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400;
+  const g = c.createGain(); g.gain.value = 0.11;
+  s.connect(f); f.connect(g); g.connect(c.destination);
+  s.start();
+}
+function paintSnd(){
+  const b = $("snd");
+  b.textContent = snd ? "🔊 Звук" : "🔇 Тихо";
+  b.classList.toggle("off", !snd);
+}
+$("snd").addEventListener("click", () => {
+  snd = !snd;
+  localStorage.setItem("advent_snd", snd ? "1" : "0");
+  paintSnd();
+  if (snd){ ac(); tone(880, 90, 0, 0.12); }
+});
+paintSnd();
+
+const fx = $("fx"), fctx = fx.getContext("2d");
+let parts = [], fxRun = false;
+function sizeFx(){
+  const r = Math.min(window.devicePixelRatio || 1, 2);
+  fx.width = innerWidth*r; fx.height = innerHeight*r;
+  fx.style.width = innerWidth+"px"; fx.style.height = innerHeight+"px";
+  fctx.setTransform(r,0,0,r,0,0);
+}
+sizeFx();
+addEventListener("resize", sizeFx);
+function spawn(p){
+  parts.push(p);
+  if (!fxRun){ fxRun = true; requestAnimationFrame(stepFx); }
+}
+function sparks(x, y, n, col){
+  for (let i=0;i<n;i++){
+    const a = Math.random()*6.28, sp = 0.8 + Math.random()*3.8;
+    spawn({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 1.1, g:0.1,
+      s:1.3 + Math.random()*2.8, c:col || "#ffd76a", life:1, dec:0.024, round:true});
+  }
+}
+function confetti(){
+  const cols = ["#ffd76a","#f4d78a","#3ddc84","#7fe3ff","#ff7eb0","#b39ddb","#ffb347"];
+  for (let i=0;i<180;i++){
+    spawn({x:innerWidth/2 + (Math.random()-0.5)*240, y:innerHeight*0.34,
+      vx:(Math.random()-0.5)*8.5, vy:-Math.random()*9.5 - 2, g:0.22,
+      w:4 + Math.random()*6, h:3 + Math.random()*5,
+      a:Math.random()*6.28, va:(Math.random()-0.5)*0.3,
+      c:cols[ri(cols.length)], life:1, dec:0.007});
+  }
+}
+function stepFx(){
+  fctx.clearRect(0,0,innerWidth,innerHeight);
+  for (let i=0;i<parts.length;i++){
+    const p = parts[i];
+    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
+    fctx.globalAlpha = Math.max(0, p.life);
+    fctx.fillStyle = p.c;
+    if (p.round){
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.s, 0, 6.28); fctx.fill();
+    } else {
+      p.a += p.va;
+      fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.a);
+      fctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      fctx.restore();
+    }
+  }
+  fctx.globalAlpha = 1;
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 50);
+  if (parts.length) requestAnimationFrame(stepFx);
+  else { fxRun = false; fctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+function encode(text, shift){
+  let out = "";
+  for (const ch of text){
+    const i = idxOf(ch);
+    out += i < 0 ? ch : ALPH[mod(i + shift, L)];
+  }
+  return out;
+}
+function decode(text, shift){
+  let out = "";
+  for (const ch of text){
+    const i = idxOf(ch);
+    out += i < 0 ? ch : ALPH[mod(i - shift, L)];
+  }
+  return out;
+}
+
+let innerG = null, hubText = null, hubMap = null, pointerMark = null;
+(function buildWheel(){
+  const svg = $("wheel");
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  };
+  const defs = mk("defs", {});
+  const rim = mk("linearGradient", {id:"rimG", x1:"0", y1:"0", x2:"0.5", y2:"1"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#f4d78a"}, rim);
+  mk("stop", {offset:"0.45", "stop-color":"#d9a63c"}, rim);
+  mk("stop", {offset:"1", "stop-color":"#7a5a1e"}, rim);
+  const face = mk("radialGradient", {id:"faceG", cx:"36%", cy:"28%", r:"82%"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#26424f"}, face);
+  mk("stop", {offset:"0.62", "stop-color":"#132630"}, face);
+  mk("stop", {offset:"1", "stop-color":"#08151c"}, face);
+  const inner = mk("linearGradient", {id:"innerG2", x1:"0.1", y1:"0", x2:"0.9", y2:"1"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#3c5a68"}, inner);
+  mk("stop", {offset:"0.5", "stop-color":"#1d3540"}, inner);
+  mk("stop", {offset:"1", "stop-color":"#0e1f27"}, inner);
+  const hub = mk("radialGradient", {id:"hubG", cx:"36%", cy:"30%", r:"80%"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#ffe9a8"}, hub);
+  mk("stop", {offset:"0.55", "stop-color":"#d9a63c"}, hub);
+  mk("stop", {offset:"1", "stop-color":"#8a6a2a"}, hub);
+  const glow = mk("filter", {id:"softG", x:"-60%", y:"-60%", width:"220%", height:"220%"}, defs);
+  mk("feGaussianBlur", {stdDeviation:"2.4", result:"b"}, glow);
+  const mrg = mk("feMerge", {}, glow);
+  mk("feMergeNode", {in:"b"}, mrg);
+  mk("feMergeNode", {in:"SourceGraphic"}, mrg);
+
+  mk("circle", {cx:160, cy:160, r:152, fill:"url(#rimG)"});
+  mk("circle", {cx:160, cy:160, r:146, fill:"url(#faceG)", stroke:"#8a6a2a", "stroke-width":1.4});
+  for (let i=0;i<L;i++){
+    const a = (i*STEP - 90) * Math.PI/180;
+    mk("line", {
+      x1:160 + Math.cos(a)*118, y1:160 + Math.sin(a)*118,
+      x2:160 + Math.cos(a)*146, y2:160 + Math.sin(a)*146,
+      stroke:"#8a6a2a", "stroke-width":0.8, opacity:0.55
+    });
+  }
+  for (let i=0;i<L;i++){
+    const deg = i*STEP - 90;
+    const a = deg * Math.PI/180;
+    const x = 160 + Math.cos(a)*132, y = 160 + Math.sin(a)*132;
+    const t = mk("text", {
+      x:x, y:y + 4.5, "text-anchor":"middle",
+      transform:"rotate(" + (i*STEP) + " " + x + " " + y + ")",
+      fill:"#f4d78a", "font-family":"Manrope, sans-serif", "font-size":"13", "font-weight":"800"
+    });
+    t.textContent = ALPH[i];
+  }
+  mk("circle", {cx:160, cy:160, r:116, fill:"none", stroke:"#8a6a2a", "stroke-width":2, opacity:0.8});
+
+  innerG = mk("g", {id:"innerG"});
+  mk("circle", {cx:160, cy:160, r:112, fill:"url(#innerG2)", stroke:"#d9a63c", "stroke-width":1.6}, innerG);
+  mk("circle", {cx:160, cy:160, r:74, fill:"none", stroke:"#8a6a2a", "stroke-width":1.2, opacity:0.7}, innerG);
+  for (let i=0;i<L;i++){
+    const a = (i*STEP - 90) * Math.PI/180;
+    mk("line", {
+      x1:160 + Math.cos(a)*74, y1:160 + Math.sin(a)*74,
+      x2:160 + Math.cos(a)*112, y2:160 + Math.sin(a)*112,
+      stroke:"#2e5c72", "stroke-width":0.8, opacity:0.7
+    }, innerG);
+  }
+  for (let i=0;i<L;i++){
+    const a = (i*STEP - 90) * Math.PI/180;
+    const x = 160 + Math.cos(a)*93, y = 160 + Math.sin(a)*93;
+    const t = mk("text", {
+      x:x, y:y + 4.5, "text-anchor":"middle",
+      transform:"rotate(" + (i*STEP) + " " + x + " " + y + ")",
+      fill:"#e9f4fa", "font-family":"Manrope, sans-serif", "font-size":"13", "font-weight":"800"
+    }, innerG);
+    t.textContent = ALPH[i];
+  }
+  for (let i=0;i<8;i++){
+    const a = (i*45) * Math.PI/180;
+    mk("circle", {cx:160 + Math.cos(a)*105, cy:160 + Math.sin(a)*105, r:2.6,
+      fill:"#f4d78a", opacity:0.75}, innerG);
+  }
+  mk("circle", {cx:160, cy:160, r:66, fill:"url(#hubG)", stroke:"#7a5a1e", "stroke-width":2});
+  mk("circle", {cx:160, cy:160, r:58, fill:"#0d1e28", stroke:"#8a6a2a", "stroke-width":1});
+  const cap = mk("text", {x:160, y:132, "text-anchor":"middle", fill:"#7fa3b5",
+    "font-family":"Manrope, sans-serif", "font-size":"9", "font-weight":"700", "letter-spacing":"2"});
+  cap.textContent = "СДВИГ";
+  hubText = mk("text", {x:160, y:170, "text-anchor":"middle", fill:"#f4d78a",
+    "font-family":"Unbounded, sans-serif", "font-size":"30", "font-weight":"700"});
+  hubText.textContent = "0";
+  hubMap = mk("text", {x:160, y:190, "text-anchor":"middle", fill:"#7fe3ff",
+    "font-family":"Manrope, sans-serif", "font-size":"11", "font-weight":"700"});
+  hubMap.textContent = "А → А";
+  pointerMark = mk("path", {d:"M160 4 L170 24 L150 24 Z", fill:"#ff5f5f", filter:"url(#softG)"});
+  mk("circle", {cx:160, cy:160, r:152, fill:"none", stroke:"#000", "stroke-width":1, opacity:0.4});
+})();
 
 function showRiddle(fresh, extra){
-  $("game").innerHTML = "";
   $("riddleCard").hidden = false;
-  $("rTitle").textContent = (fresh ? "🎉 " + (extra || "Готово!") + " Вот загадка дня:" : "Загадка дня:");
+  $("rTitle").textContent = fresh ? "🎉 " + (extra || "Готово!") + " Вот загадка дня:" : "Загадка дня:";
   $("riddle").textContent = RIDDLE;
 }
 
-if (!open){
-  $("game").innerHTML = `<p class="task">День откроется 6 декабря в 19:00 🔒</p>`;
-}
-else if (!q.has("all") && (solved() || past)){
+if (!isOpenDay){
+  $("play").hidden = true;
+  $("lockMsg").hidden = false;
+} else if (!q.has("all") && (daySolved() || isPast)){
+  $("play").hidden = true;
+  $("lockMsg").hidden = false;
+  $("lockMsg").textContent = "Колесо уже сложилось — послание прочитано ✨ Ниже загадка дня.";
   showRiddle(false);
+} else {
+  startGame();
 }
-else {
-  const A = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-  const enc = [...WORD].map(ch => {
-    const i = A.indexOf(ch); return i < 0 ? ch : A[(i + SHIFT) % A.length];
-  }).join("");
 
-  $("game").innerHTML = `<p class="task">Радист ёлки перехватил шифровку, но ключ потерян. Верни буквы на место!</p>
-    <div class="enc">${enc}</div>
-    <div class="keyrow">🔑 <input type="range" id="sh" min="0" max="32" value="0"> <span id="shv">0</span></div>
-    <div class="dec" id="dec"></div>
-    <p class="note" style="text-align:center">Верхняя буква — из шифровки, нижняя — как её читает ключ.</p>`;
+function startGame(){
+  let ri2 = Math.min(prog.unlocked, ROUNDS.length-1);
+  let target = "";
+  let cipher = "";
+  let trueShift = 0;
+  let shift = 0;
+  let angle = 0;
+  let rotations = 0;
+  let secs = 0;
+  let started = false;
+  let done = false;
+  let hints = 2;
+  let hintsUsed = 0;
+  let dictUses = 3;
+  let locked = {};
+  let clock = null;
+  let dictT = null;
+  let winT = null;
+  let dragging = false;
+  let lastA = 0;
+  let dragId = null;
 
-  const render = v => {
-    $("shv").textContent = v;
-    const dec = [...enc].map(ch => {
-      const i = A.indexOf(ch); return i < 0 ? ch : A[(i - v + A.length) % A.length];
-    }).join("");
-    $("dec").innerHTML = [...enc].map((ch, i) =>
-      `<div class="lc"><b>${ch}</b><span>${dec[i]}</span></div>`).join("");
-    if (dec === WORD){
-      $("sh").disabled = true;
-      localStorage.setItem("advent_solved_" + DAY, new Date().toISOString());
-      setTimeout(() => showRiddle(true, "Телеграмма расшифрована!"), 700);
+  const stage = $("stage"), wheel = $("wheel");
+  const cipherBox = $("cipher"), plainBox = $("plain"), barsBox = $("bars");
+  const setMsg = (t,c) => { const m = $("msg"); m.textContent = t; m.className = c || ""; };
+
+  function renderRounds(){
+    const host = $("rounds");
+    host.textContent = "";
+    ROUNDS.forEach((r, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "rd";
+      const st = prog.stars[i] || 0;
+      b.appendChild(document.createTextNode(String(i+1)));
+      const u = document.createElement("u");
+      for (let k=0;k<3;k++){
+        const s = document.createElement("s");
+        if (k < st) s.className = "f";
+        u.appendChild(s);
+      }
+      b.appendChild(u);
+      const em = document.createElement("em");
+      em.textContent = r.text.replace(/ /g,"").length + " букв";
+      b.appendChild(em);
+      b.title = r.name;
+      b.disabled = i > prog.unlocked;
+      b.classList.toggle("cur", i === ri2);
+      b.classList.toggle("done", st > 0);
+      b.addEventListener("click", () => {
+        if (i > prog.unlocked || i === ri2) return;
+        ri2 = i;
+        build();
+        tone(620, 70, 0, 0.07, "triangle");
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function renderCipher(){
+    cipherBox.textContent = "";
+    for (const ch of cipher){
+      const t = document.createElement("span");
+      t.className = ch === " " ? "tl space" : "tl cipher";
+      t.textContent = ch === " " ? "" : ch;
+      cipherBox.appendChild(t);
     }
-  };
-  $("sh").addEventListener("input", e => render(+e.target.value));
-  render(0);
+    $("cipherLen").textContent = cipher.replace(/ /g,"").length + " букв";
+  }
+
+  function renderPlain(){
+    const text = decode(cipher, shift);
+    plainBox.textContent = "";
+    for (let i=0;i<text.length;i++){
+      const ch = text[i];
+      const t = document.createElement("span");
+      t.className = ch === " " ? "tl space" : "tl out";
+      if (ch !== " " && locked[i] !== undefined){
+        t.classList.add("locked");
+        t.textContent = locked[i];
+      } else {
+        t.textContent = ch === " " ? "" : ch;
+      }
+      plainBox.appendChild(t);
+    }
+    $("shiftLabel").textContent = "сдвиг " + shift;
+    return text;
+  }
+
+  function renderBars(){
+    const counts = {};
+    for (const ch of cipher){
+      if (idxOf(ch) < 0) continue;
+      counts[ch] = (counts[ch] || 0) + 1;
+    }
+    const total = Object.values(counts).reduce((a,b) => a+b, 0) || 1;
+    const list = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0,8);
+    const max = Math.max.apply(null, list.map(c => counts[c]/total*100).concat([11]));
+    barsBox.textContent = "";
+    list.forEach((ch, i) => {
+      const pct = counts[ch]/total*100;
+      const row = document.createElement("div");
+      row.className = "bar";
+      const b = document.createElement("b");
+      b.textContent = ch;
+      const track = document.createElement("div");
+      track.className = "track";
+      const fill = document.createElement("span");
+      fill.className = "fill";
+      fill.style.setProperty("--bc", BAR_HUES[i % BAR_HUES.length]);
+      fill.style.width = (pct/max*100) + "%";
+      track.appendChild(fill);
+      const ref = REF[ch];
+      if (ref){
+        const mark = document.createElement("span");
+        mark.className = "ref";
+        mark.style.left = Math.min(99, ref/max*100) + "%";
+        mark.title = "Норма русского: " + ref + "%";
+        track.appendChild(mark);
+      }
+      const u = document.createElement("u");
+      u.textContent = pct.toFixed(1) + "% · " + counts[ch];
+      row.appendChild(b);
+      row.appendChild(track);
+      row.appendChild(u);
+      barsBox.appendChild(row);
+    });
+    $("aNote").textContent = list.length ? ("чаще всего: " + list.slice(0,3).join(", ")) : "нет букв";
+  }
+
+  function hud(bump){
+    $("rn").textContent = (ri2+1) + "/" + ROUNDS.length;
+    const r = $("ro");
+    r.textContent = rotations;
+    if (bump){ r.classList.remove("bump"); void r.offsetWidth; r.classList.add("bump"); }
+    $("tm").textContent = fmt(secs);
+    $("hc").textContent = hints;
+    $("ts").textContent = totalStars() + "/" + (ROUNDS.length*3);
+    $("sv").textContent = shift;
+    $("slider").value = shift;
+    $("hint").textContent = "💡 Подсказка · " + hints;
+    $("dict").textContent = "🔤 Словарь · " + dictUses;
+    $("hint").disabled = hints <= 0 || done || !started;
+    $("dict").disabled = dictUses <= 0 || done || !started;
+    $("freq").disabled = done || !started;
+    $("prev").disabled = done || !started;
+    $("next").disabled = done || !started;
+    $("slider").disabled = done || !started;
+    hubText.textContent = String(shift);
+    hubMap.textContent = "А → " + ALPH[mod(-shift, L)];
+  }
+
+  function applyAngle(animate){
+    innerG.style.transition = animate ? "transform .34s cubic-bezier(.2,1.2,.4,1)" : "none";
+    innerG.style.transform = "rotate(" + angle + "deg)";
+    const s = mod(Math.round(angle/STEP), L);
+    if (s !== shift){
+      shift = s;
+      rotations++;
+      detent();
+      const text = renderPlain();
+      hud(true);
+      if (started && !done) checkWin(text);
+    }
+  }
+
+  function setShift(s, animate){
+    const cur = Math.round(angle/STEP);
+    let want = mod(s, L);
+    let base = cur - mod(cur, L);
+    let cand = [base + want, base + want - L, base + want + L];
+    let best = cand[0];
+    cand.forEach(c => { if (Math.abs(c - cur) < Math.abs(best - cur)) best = c; });
+    angle = best*STEP;
+    applyAngle(animate !== false);
+    if (shift !== mod(s,L)){
+      shift = mod(s,L);
+      renderPlain();
+      hud();
+    }
+  }
+
+  function startClock(){
+    if (clock) clearInterval(clock);
+    clock = setInterval(() => {
+      if (!done && started){ secs++; $("tm").textContent = fmt(secs); }
+    }, 1000);
+  }
+  function stopClock(){ if (clock){ clearInterval(clock); clock = null; } }
+
+  function badge(text){
+    const s = document.createElement("span");
+    s.className = "badge";
+    s.textContent = text;
+    return s;
+  }
+  function overlay(on, title, text, btn, handler, stars, badges, word){
+    const ov = $("ov");
+    ov.classList.toggle("on", on);
+    if (!on) return;
+    $("ovT").textContent = title;
+    $("ovP").textContent = text;
+    const box = $("ovB");
+    box.textContent = "";
+    if (badges) badges.forEach(t => box.appendChild(badge(t)));
+    const w = $("ovWord");
+    if (word){ w.hidden = false; w.textContent = word; }
+    else w.hidden = true;
+    $("ovBtn").textContent = btn;
+    $("ovBtn").onclick = handler;
+    const s = $("ovS");
+    if (typeof stars === "number"){
+      s.style.display = "flex";
+      for (let k=0;k<3;k++){
+        s.children[k].classList.remove("f");
+        setTimeout(() => {
+          if (k < stars){
+            s.children[k].classList.add("f");
+            tone(880 + k*220, 120, 0, 0.12, "triangle");
+          }
+        }, 320 + k*230);
+      }
+    } else s.style.display = "none";
+  }
+
+  function build(){
+    stopClock();
+    if (dictT){ clearTimeout(dictT); dictT = null; }
+    if (winT){ clearTimeout(winT); winT = null; }
+    target = ROUNDS[ri2].text;
+    trueShift = 1 + ri(L-1);
+    cipher = encode(target, trueShift);
+    shift = 0;
+    angle = 0;
+    rotations = 0;
+    secs = 0;
+    hints = 2;
+    hintsUsed = 0;
+    dictUses = 3;
+    locked = {};
+    done = false;
+    started = false;
+    innerG.style.transition = "none";
+    innerG.style.transform = "rotate(0deg)";
+    renderRounds();
+    renderCipher();
+    renderPlain();
+    renderBars();
+    hud();
+    setMsg("Раунд «" + ROUNDS[ri2].name + "»: " + target.replace(/ /g,"").length + " букв, сдвиг неизвестен.");
+    overlay(true, "Колесо шифра · " + ROUNDS[ri2].name,
+      "Крути внутреннее кольцо, пока нижняя лента не сложится в осмысленную фразу. Чем меньше поворотов — тем больше звёзд. Частотный анализ и словарь помогут не перебирать вслепую.",
+      "▶ Начать расшифровку", () => {
+        ac();
+        started = true;
+        overlay(false);
+        hud();
+        startClock();
+        setMsg("Крути колесо пальцем, мышью, стрелками или ползунком 🔐");
+      });
+  }
+
+  function checkWin(text){
+    if (done) return;
+    if (text !== target) return;
+    done = true;
+    stopClock();
+    stage.classList.add("win");
+    setTimeout(() => stage.classList.remove("win"), 1000);
+    const tiles = plainBox.children;
+    for (let i=0;i<tiles.length;i++){
+      const el = tiles[i];
+      if (el.classList.contains("space")) continue;
+      setTimeout(() => {
+        el.classList.add("lit");
+        const r = el.getBoundingClientRect();
+        sparks(r.left + r.width/2, r.top + r.height/2, 4, "#ffd76a");
+        tone(520 + i*26, 70, 0, 0.07, "triangle");
+      }, i*45);
+    }
+    const st = rotations <= 8 && hintsUsed === 0 ? 3 : rotations <= 16 && hintsUsed <= 1 ? 2 : 1;
+    prog.stars[ri2] = Math.max(prog.stars[ri2] || 0, st);
+    if (!prog.best[ri2] || rotations < prog.best[ri2]) prog.best[ri2] = rotations;
+    if (ri2 + 1 > prog.unlocked) prog.unlocked = Math.min(ri2+1, ROUNDS.length-1);
+    saveProg();
+    renderRounds();
+    hud(true);
+    confetti();
+    tone(660, 150, 0, 0.15);
+    tone(880, 150, 0.15, 0.15);
+    tone(1174, 190, 0.3, 0.15);
+    tone(1568, 330, 0.48, 0.14);
+    setMsg("✨ Колесо встало на место: сдвиг " + trueShift + " · " + target, "ok");
+    const last = ri2 === ROUNDS.length-1;
+    winT = setTimeout(() => {
+      winT = null;
+      const badges = [];
+      if (hintsUsed === 0) badges.push("Без подсказок");
+      if (rotations <= 5) badges.push("Точный глаз");
+      if (prog.best[ri2] === rotations) badges.push("Лучший результат");
+      if (last){
+        localStorage.setItem("advent_solved_" + DAY, new Date().toISOString());
+        overlay(true, "🎄 Все послания прочитаны!",
+          "Пять шифровок раскрыты, звёзд " + totalStars() + "/15. Последняя фраза сложилась за " + rotations + " поворотов и " + fmt(secs) + ".",
+          "🎁 Открыть загадку", () => {
+            showRiddle(true, "Все пять шифровок раскрыты, звёзд " + totalStars() + "/15");
+            $("riddleCard").scrollIntoView({behavior:"smooth", block:"center"});
+            overlay(false);
+          }, st, badges, target);
+      } else {
+        overlay(true, "Раунд «" + ROUNDS[ri2].name + "» раскрыт!",
+          "Сдвиг был " + trueShift + ". Поворотов " + rotations + ", время " + fmt(secs) + ". Дальше фраза длиннее.",
+          "Следующий раунд →", () => { ri2++; build(); }, st, badges, target);
+      }
+    }, target.length*45 + 700);
+  }
+
+  function angleOf(e){
+    const r = wheel.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    return Math.atan2(e.clientY - cy, e.clientX - cx) * 180/Math.PI;
+  }
+  wheel.addEventListener("pointerdown", e => {
+    if (done || !started) return;
+    ac();
+    dragging = true;
+    dragId = e.pointerId;
+    lastA = angleOf(e);
+    wheel.classList.add("drag");
+    wheel.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  wheel.addEventListener("pointermove", e => {
+    if (!dragging || e.pointerId !== dragId) return;
+    const a = angleOf(e);
+    let d = a - lastA;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    angle += d;
+    lastA = a;
+    applyAngle(false);
+  });
+  function endDrag(e){
+    if (!dragging || (e && e.pointerId !== dragId)) return;
+    dragging = false;
+    dragId = null;
+    wheel.classList.remove("drag");
+    angle = Math.round(angle/STEP)*STEP;
+    applyAngle(true);
+  }
+  wheel.addEventListener("pointerup", endDrag);
+  wheel.addEventListener("pointercancel", endDrag);
+  wheel.addEventListener("lostpointercapture", endDrag);
+
+  $("prev").addEventListener("click", () => { if (!done && started){ setShift(shift-1); tone(440,50,0,.06,"triangle"); } });
+  $("next").addEventListener("click", () => { if (!done && started){ setShift(shift+1); tone(560,50,0,.06,"triangle"); } });
+  $("slider").addEventListener("input", e => { if (!done && started) setShift(Number(e.target.value)); });
+
+  $("freq").addEventListener("click", () => {
+    if (done || !started) return;
+    const counts = {};
+    for (const ch of cipher){
+      if (idxOf(ch) < 0) continue;
+      counts[ch] = (counts[ch] || 0) + 1;
+    }
+    const top = Object.keys(counts).sort((a,b) => counts[b] - counts[a])[0];
+    if (!top){ setMsg("В шифровке нет букв.", "warn"); return; }
+    const guess = mod(idxOf(top) - idxOf("О"), L);
+    setShift(guess);
+    tone(880, 110, 0, 0.1, "triangle");
+    tone(1320, 130, 0.1, 0.08, "sine");
+    setMsg("Самая частая буква «" + top + "» принята за «О» → сдвиг " + guess + ". Проверь, читается ли текст.", "warn");
+  });
+
+  $("dict").addEventListener("click", () => {
+    if (dictUses <= 0 || done || !started) return;
+    dictUses--;
+    hud();
+    const text = decode(cipher, shift);
+    const words = text.split(" ");
+    let pos = 0, hits = 0;
+    words.forEach(w => {
+      if (DICT.has(w)){
+        hits++;
+        for (let k=0;k<w.length;k++){
+          const el = plainBox.children[pos+k];
+          if (el) el.classList.add("word");
+        }
+      }
+      pos += w.length + 1;
+    });
+    tone(1320, 110, 0, 0.1, "triangle");
+    if (dictT) clearTimeout(dictT);
+    dictT = setTimeout(() => {
+      dictT = null;
+      for (const el of plainBox.children) el.classList.remove("word");
+    }, 3000);
+    if (hits) setMsg("Словарь узнал " + hits + " слов(а) при сдвиге " + shift + " — похоже, ты рядом 🔤", "ok");
+    else setMsg("При сдвиге " + shift + " словарь не узнал ни одного слова. Крути дальше.", "warn");
+  });
+
+  $("hint").addEventListener("click", () => {
+    if (hints <= 0 || done || !started) return;
+    const open = [];
+    for (let i=0;i<target.length;i++){
+      if (target[i] !== " " && locked[i] === undefined) open.push(i);
+    }
+    if (!open.length){ setMsg("Все буквы уже открыты подсказками.", "warn"); return; }
+    const pos = open[ri(open.length)];
+    locked[pos] = target[pos];
+    hints--;
+    hintsUsed++;
+    renderPlain();
+    hud();
+    const el = plainBox.children[pos];
+    if (el){
+      const r = el.getBoundingClientRect();
+      sparks(r.left + r.width/2, r.top + r.height/2, 12, "#ff7eb0");
+    }
+    tone(1320, 110, 0, 0.1, "triangle");
+    tone(1760, 130, 0.1, 0.08, "sine");
+    const need = mod(idxOf(cipher[pos]) - idxOf(target[pos]), L);
+    setMsg("Позиция " + (pos+1) + ": «" + cipher[pos] + "» → «" + target[pos] + "». Значит сдвиг " + need + " 💡", "warn");
+  });
+
+  $("again").addEventListener("click", () => {
+    build();
+    sweep(420, 660, 180, 0.09);
+  });
+
+  document.addEventListener("keydown", e => {
+    if ($("ov").classList.contains("on")){
+      if (e.key === "Enter"){ e.preventDefault(); $("ovBtn").click(); }
+      return;
+    }
+    if (done || !started) return;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); setShift(shift-1); return; }
+    if (e.key === "ArrowRight"){ e.preventDefault(); setShift(shift+1); return; }
+    if (e.key === "Home"){ e.preventDefault(); setShift(0); return; }
+    if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А"){ e.preventDefault(); $("freq").click(); return; }
+    if (e.key === "d" || e.key === "D" || e.key === "в" || e.key === "В"){ e.preventDefault(); $("dict").click(); return; }
+    if (e.key === "h" || e.key === "H" || e.key === "р" || e.key === "Р"){ e.preventDefault(); $("hint").click(); return; }
+    if (e.key === "r" || e.key === "R" || e.key === "к" || e.key === "К"){ e.preventDefault(); $("again").click(); }
+  });
+
+  build();
 }
 </script>
 </body>
