@@ -26,7 +26,7 @@ body{margin:0;padding:0 14px 52px;color:var(--ink);overflow-x:hidden;
   font:16px/1.5 Manrope,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:600px;margin:0 auto;position:relative;z-index:1}
 
-.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid var(--line2);overflow:hidden}
+.garland{display:flex;justify-content:center;gap:14px;border-top:2px solid var(--line2);overflow:hidden;position:relative;z-index:3}
 .gbulb{width:9px;height:13px;border-radius:50% 50% 45% 45%;position:relative;margin-top:7px;flex:none;
   background:currentColor;transform-origin:top center;animation:sway 3s ease-in-out infinite alternate,glowblink 2s infinite}
 .gbulb::before{content:"";position:absolute;top:-7px;left:3.5px;width:2px;height:7px;background:var(--line2)}
@@ -78,9 +78,9 @@ h1 .gold{color:var(--gold)}
 .stage{position:relative;border-radius:20px;padding:14px;border:1px solid var(--line2);overflow:hidden;
   background:radial-gradient(120% 90% at 22% 12%,#3d2413,#0d0806 72%);
   box-shadow:0 16px 36px #000c,inset 0 1px 0 #ffffff10;transition:box-shadow .6s}
-.stage::before{content:"";position:absolute;left:-10%;top:-20%;width:60%;height:70%;pointer-events:none;
+.stage::before{content:"";position:absolute;left:-10%;top:-24%;width:62%;height:74%;pointer-events:none;
   background:radial-gradient(circle,#ffb34733,transparent 66%);animation:breathe 5.5s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
 .stage.win{animation:winp 1s ease-out}
 @keyframes winp{0%{box-shadow:0 16px 36px #000c}
   45%{box-shadow:0 16px 46px #000c,inset 0 0 90px #ffd06a44,0 0 54px #ff6b3d44}
@@ -88,23 +88,24 @@ h1 .gold{color:var(--gold)}
 .stage.shake{animation:shk .34s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-.bench{position:relative;display:flex;gap:14px;align-items:stretch;z-index:1}
-.candlecol{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bench{position:relative;display:flex;gap:14px;align-items:flex-start;z-index:1}
+.candlecol{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:5px}
 #candle{width:92px;height:210px;overflow:visible;display:block}
-#flameG{transform-box:view-box;transform-origin:50px 0;animation:flick .28s ease-in-out infinite alternate}
-@keyframes flick{from{transform:scaleY(1) scaleX(1) translateX(0)}to{transform:scaleY(1.09) scaleX(.94) translateX(.6px)}}
-#flameG.low{animation-duration:.16s}
+#flameG{transform-box:view-box;transform-origin:50px 52px;animation:flick .3s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.93,1.09) translateX(.7px)}}
+#flameG.low{animation-duration:.17s}
 #flameG.out{opacity:0;animation:none}
-.waxlabel{font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.14em;color:var(--dim);text-align:center}
+.waxlabel{font:700 9.5px/1.3 Manrope,sans-serif;letter-spacing:.1em;color:var(--dim);text-align:center}
 .maincol{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 
-.endpoints{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eprow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .ep{display:flex;flex-direction:column;gap:2px;padding:7px 11px;border-radius:11px;border:1px solid var(--line);background:#1c1109}
 .ep i{font:700 9px/1 Manrope,sans-serif;letter-spacing:.14em;color:var(--dim);font-style:normal}
 .ep b{font:800 15px/1.1 Unbounded,sans-serif;letter-spacing:.08em;color:var(--wax)}
 .ep.goal{border-color:var(--magenta);background:#2b1420}
 .ep.goal b{color:var(--magenta)}
 .arrow{color:var(--amber);font-size:18px}
+#flacon{width:46px;height:76px;margin-left:auto;overflow:visible;flex:none}
 
 .tiles{display:flex;gap:7px;flex-wrap:wrap}
 .tile{position:relative;width:52px;height:62px;border-radius:11px;border:1px solid var(--line2);cursor:pointer;
@@ -112,50 +113,50 @@ h1 .gold{color:var(--gold)}
   font:800 26px/1 Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;
   box-shadow:0 4px 12px #0009,inset 0 2px 0 #ffffff2b,inset 0 -5px 10px #00000055;
   transition:transform .14s,box-shadow .2s,background .25s,color .2s}
-.tile:hover{transform:translateY(-3px);border-color:var(--amber)}
+.tile:hover:not(.locked){transform:translateY(-3px);border-color:var(--amber)}
 .tile:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #ffd06a77}
 .tile.sel{background:linear-gradient(158deg,var(--gold),var(--amber));color:#2a1706;
   box-shadow:0 0 22px #e0913c99,inset 0 2px 0 #fff3d0;transform:translateY(-3px) scale(1.04)}
 .tile.changed{animation:tpop .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes tpop{0%{transform:scale(.7) rotate(-6deg)}55%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1)}}
 .tile.bad{background:linear-gradient(158deg,#ff8a80,#c9302a);color:#2a0806;box-shadow:0 0 18px #ff5a5288}
-.tile.locked{cursor:default;opacity:.9}
+.tile.locked{cursor:default}
 .tile s{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);text-decoration:none;
   font:700 8px/1 Manrope,sans-serif;color:#ffffff44}
 .tile.sel s{color:#2a170688}
 
-.picker{border-radius:13px;border:1px solid var(--line2);background:#1c1109;padding:9px;
-  box-shadow:inset 0 2px 10px #0009}
+.picker{border-radius:13px;border:1px solid var(--line2);background:#1c1109;padding:9px;box-shadow:inset 0 2px 10px #0009}
 .pickerhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
 .pickerhead b{font:800 11.5px Manrope,sans-serif;color:var(--gold)}
 .pickerhead button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:none;
   color:var(--dim);font:600 11px Manrope,sans-serif;cursor:pointer}
 .pickerhead button:hover{border-color:var(--flame);color:var(--flame)}
-.keys{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-height:126px;overflow-y:auto;padding-right:4px;
+.keys{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-height:132px;overflow-y:auto;padding-right:4px;
   scrollbar-color:var(--line2) #1c1109;scrollbar-width:thin}
 .keys::-webkit-scrollbar{width:8px}
 .keys::-webkit-scrollbar-track{background:#1c1109;border-radius:9px}
 .keys::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid #1c1109}
+.keys::-webkit-scrollbar-thumb:hover{background:var(--amber)}
 .key{padding:8px 0;border-radius:8px;border:1px solid var(--line);background:#2a1a0f;color:var(--wax);
   font:700 13px/1 Manrope,sans-serif;cursor:pointer;transition:.12s}
 .key:hover{background:linear-gradient(180deg,var(--amber),#a8641f);color:#2a1706;border-color:var(--gold);transform:translateY(-2px)}
 .key:active{transform:scale(.94)}
-.key.same{opacity:.3;cursor:not-allowed}
+.key.same{opacity:.28;cursor:not-allowed}
 
 .chainbox{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .chainhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .chainhead h2{font-family:Unbounded,sans-serif;font-size:12px;margin:0;color:var(--gold);letter-spacing:.06em}
 .chainhead span{font:700 10.5px Manrope,sans-serif;color:var(--dim)}
-.chain{display:flex;flex-wrap:wrap;gap:6px;max-height:112px;overflow-y:auto;padding-right:4px;
+.chain{display:flex;flex-wrap:wrap;gap:6px;max-height:116px;overflow-y:auto;padding-right:4px;
   scrollbar-color:var(--line2) #1a100a;scrollbar-width:thin}
 .chain::-webkit-scrollbar{width:8px}
 .chain::-webkit-scrollbar-track{background:#1a100a;border-radius:9px}
 .chain::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid #1a100a}
-.link{position:relative;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+.chain::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+.link{padding:7px 12px;border-radius:999px;border:1px solid var(--line);
   background:linear-gradient(160deg,#33200f,#1f1309);font:700 12.5px Manrope,sans-serif;color:#e0cbb2;
   letter-spacing:.06em;box-shadow:0 2px 6px #0007}
-.link.last{border-color:var(--gold);color:#2a1706;background:linear-gradient(160deg,var(--gold),var(--amber));
-  box-shadow:0 0 14px #ffd06a55}
+.link.last{border-color:var(--gold);color:#2a1706;background:linear-gradient(160deg,var(--gold),var(--amber));box-shadow:0 0 14px #ffd06a55}
 .link.goal{border-color:var(--magenta);color:#2a0f1a;background:linear-gradient(160deg,#ffd0e6,var(--magenta))}
 .link em{font-style:normal;color:var(--flame);font-weight:800}
 .link.last em{color:#7a2c06}
@@ -194,20 +195,23 @@ button.ghost:disabled{opacity:.4;cursor:not-allowed}
 #rTitle{margin:0 0 8px;font-size:16px;color:var(--gold)}
 .cap{font-family:Caveat,cursive;font-size:21px;color:var(--gold);text-align:center;margin-top:10px;opacity:0;transition:.7s}
 .cap.on{opacity:1}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+#amb{position:fixed;inset:0;pointer-events:none;z-index:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 @media (max-width:430px){
   .stat{min-width:56px;padding:6px 9px}
   .stat b{font-size:15px}
   .lv{min-width:44px;height:42px;font-size:12px}
-  .candlecol{width:72px}
-  #candle{width:72px;height:172px}
-  .tile{width:44px;height:54px;font-size:22px}
+  .candlecol{width:70px}
+  #candle{width:70px;height:166px}
+  .tile{width:43px;height:53px;font-size:21px}
   .keys{grid-template-columns:repeat(8,1fr)}
   .bench{gap:10px}
+  #flacon{width:38px;height:62px}
 }
 </style>
 </head>
 <body>
+<canvas id="amb"></canvas>
 <canvas id="fx"></canvas>
 <div class="garland" id="garland"></div>
 <div class="wrap">
@@ -221,7 +225,7 @@ button.ghost:disabled{opacity:.4;cursor:not-allowed}
   📜 <b>Как играть:</b> цель — разгадать головоломку и добыть загадку, а ответ принести боту: он выдаст подарок и фото тайника.
   <ul>
     <li>Парфюмер превращает одно слово в другое, меняя за шаг ровно одну букву. Каждое промежуточное слово должно быть настоящим.</li>
-    <li>Тапни букву в текущем слове и выбери новую на клавиатуре снизу. Слово вспыхнет и встанет в цепочку аромата.</li>
+    <li>Тапни букву в текущем слове и выбери новую на клавиатуре снизу — слово встанет в пирамиду аромата, а флакон наполнится.</li>
     <li>Каждый шаг сжигает немного свечи. Дойди до слова-цели, пока воск не растаял весь.</li>
     <li>Пройди все пять лестниц — и день откроет загадку 🎁</li>
   </ul>
@@ -240,10 +244,11 @@ button.ghost:disabled{opacity:.4;cursor:not-allowed}
           <div class="waxlabel" id="waxLabel">ВОСК</div>
         </div>
         <div class="maincol">
-          <div class="endpoints">
+          <div class="eprow">
             <div class="ep"><i>НАЧАЛО</i><b id="epStart">—</b></div>
             <span class="arrow">→</span>
             <div class="ep goal"><i>ЦЕЛЬ</i><b id="epGoal">—</b></div>
+            <svg id="flacon" viewBox="0 0 60 100" aria-hidden="true"></svg>
           </div>
           <div class="tiles" id="tiles"></div>
           <div class="picker" id="picker" hidden>
@@ -287,11 +292,11 @@ button.ghost:disabled{opacity:.4;cursor:not-allowed}
 const DAY = 21;
 const RIDDLE = "Два источника аромата: один — на тебе, невидимый; второй — на столе, с огоньком. Вместе — запах нашего Нового года.";
 const LEVELS = [
-  { name:"Верхняя нота", path:["ДЫМ","ДОМ","ТОМ"], budget:5 },
-  { name:"Первый шлейф", path:["СОН","СОР","БОР","БАР"], budget:6 },
+  { name:"Верхняя нота",   path:["ДЫМ","ДОМ","ТОМ"], budget:5 },
+  { name:"Первый шлейф",   path:["СОН","СОР","БОР","БАР"], budget:6 },
   { name:"Сердце аромата", path:["МУХА","МУКА","РУКА","РЕКА"], budget:6 },
-  { name:"Тёплая база", path:["КОЗА","КОСА","РОСА","РОСТ","ГОСТ"], budget:7 },
-  { name:"Полный флакон", path:["НОРА","НОТА","РОТА","РОСА","КОСА","КОЗА"], budget:8 }
+  { name:"Тёплая база",    path:["КОЗА","КОСА","РОСА","РОСТ","ГОСТ"], budget:7 },
+  { name:"Полный флакон",  path:["НОРА","НОТА","РОТА","РОСА","КОСА","КОЗА"], budget:8 }
 ];
 const DICT = new Set(("БАР БОР БЫТ ВАЛ ВЕК ВЕС ВИД ВОЗ ВОР ГАЗ ГОД ДАР ДНО ДОМ ДУХ ДЫМ ЖАР ЖИР ЖУК ИВА КИТ КОД КОЛ КОМ КОН КОТ КУБ ЛАД ЛАК ЛЕВ ЛЕД ЛЕС ЛИК ЛИС ЛОБ ЛОМ ЛУГ ЛУК ЛУЧ МАК МЕД МЕЛ МИР МОР МОХ МЯЧ НОЖ НОС ПАР ПИК ПИР ПОЛ ПОТ ПУХ РАЙ РИС РОГ РОЙ РОМ РОТ РЯД САД СОК СОН СОР СУП СЫР ТОК ТОМ ТОН ТУР ТЫЛ УХО УЮТ ФОН ХОР ЦЕХ ЧАЙ ЧАН ЧАС ШАГ ШАР ШОВ ШУМ ЩИТ ЭХО ЯМА " +
 "ГОСТ КОЗА КОСА МУЗА МУКА МУХА НОРА НОТА РЕКА РЕПА РОЗА РОЛЬ РОСА РОСТ РОТА РУКА РЫБА БАРС ВОДА ВОЛЯ ДЫРА ЖАРА ЗОНА ЗОНТ ИГРА ИКРА КОРА КРОТ ЛАВА ЛАПА ЛИПА ЛИРА ЛИСА ЛУНА ЛУПА ЛУЖА МЕРА МИНА МОДА МОРЕ МЫЛО НОГА НОЧЬ ПЕНА ПИЛА ПОРА РАНА СЕНО СИЛА СОВА СОДА СОЛЬ СОУС СТОН ТЕЛО ТЕНЬ ТЕМА ТИНА ТУЧА УТКА ФАРА ХАТА ХВОЯ ХОЛЛ ХРАМ ЦЕНА ЧАРА ЧАША ЧУДО ШАЛЬ ШИНА ШУБА ЩЕКА ЮБКА ЯЙЦО ЯМКА").split(" "));
@@ -391,31 +396,35 @@ $("snd").addEventListener("click", () => {
 });
 paintSnd();
 
+const amb = $("amb"), actx = amb.getContext("2d");
 const fx = $("fx"), fctx = fx.getContext("2d");
 let smoke = [], parts = [], dpr = 1, lastT = 0;
-function sizeFx(){
+function sizeCanvas(){
   dpr = Math.min(window.devicePixelRatio || 1, 2);
-  fx.width = Math.round(innerWidth*dpr);
-  fx.height = Math.round(innerHeight*dpr);
-  fx.style.width = innerWidth+"px";
-  fx.style.height = innerHeight+"px";
-  fctx.setTransform(dpr,0,0,dpr,0,0);
+  [[amb,actx],[fx,fctx]].forEach(([cv,cx]) => {
+    cv.width = Math.round(innerWidth*dpr);
+    cv.height = Math.round(innerHeight*dpr);
+    cv.style.width = innerWidth+"px";
+    cv.style.height = innerHeight+"px";
+    cx.setTransform(dpr,0,0,dpr,0,0);
+  });
 }
-sizeFx();
 function seedSmoke(){
   smoke = [];
-  const n = innerWidth < 480 ? 16 : 26;
+  const n = innerWidth < 480 ? 15 : 24;
   for (let i=0;i<n;i++){
     smoke.push({
       x: Math.random()*innerWidth, y: Math.random()*innerHeight,
-      r: 14 + Math.random()*40, v: 5 + Math.random()*13,
+      r: 16 + Math.random()*44, v: 5 + Math.random()*13,
       w: Math.random()*6.28, a: 0.03 + Math.random()*0.05,
       hue: Math.random() < .5 ? "#b39ddb" : "#e0913c"
     });
   }
 }
+sizeCanvas();
 seedSmoke();
-addEventListener("resize", () => { sizeFx(); seedSmoke(); });
+addEventListener("resize", () => { sizeCanvas(); seedSmoke(); });
+
 function sparks(x, y, n, col){
   for (let i=0;i<n;i++){
     const a = Math.random()*6.28, sp = 0.7 + Math.random()*3.4;
@@ -425,9 +434,18 @@ function sparks(x, y, n, col){
 }
 function mist(x, y, n, col){
   for (let i=0;i<n;i++){
-    parts.push({x:x + (Math.random()-0.5)*36, y:y + (Math.random()-0.5)*22,
-      vx:(Math.random()-0.5)*1.6, vy:-(0.4 + Math.random()*1.3), g:-0.004,
+    parts.push({x:x + (Math.random()-0.5)*34, y:y + (Math.random()-0.5)*20,
+      vx:(Math.random()-0.5)*1.7, vy:-(0.4 + Math.random()*1.3), g:-0.004,
       s:3 + Math.random()*8, c:col || "#e0913c", life:1, dec:0.012, ring:true});
+  }
+}
+function spray(x, y, n){
+  for (let i=0;i<n;i++){
+    const a = -0.5 + Math.random()*0.9;
+    const sp = 2 + Math.random()*5;
+    parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 0.6, g:0.02,
+      s:1.6 + Math.random()*4, c:Math.random()<.5 ? "#ffd06a" : "#ff6f9c",
+      life:1, dec:0.016, ring:true});
   }
 }
 function confetti(){
@@ -445,25 +463,27 @@ function frame(ts){
   const dt = Math.min(0.05, (ts - lastT)/1000 || 0);
   lastT = ts;
   if (document.hidden) return;
-  fctx.clearRect(0,0,innerWidth,innerHeight);
+  actx.clearRect(0,0,innerWidth,innerHeight);
   for (let i=0;i<smoke.length;i++){
     const s = smoke[i];
     s.y -= s.v*dt;
     s.w += dt*0.8;
     s.x += Math.sin(s.w)*8*dt;
-    if (s.y < -70){ s.y = innerHeight + 60; s.x = Math.random()*innerWidth; }
-    const g = fctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+    if (s.y < -80){ s.y = innerHeight + 70; s.x = Math.random()*innerWidth; }
+    const g = actx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
     g.addColorStop(0, s.hue);
     g.addColorStop(1, "rgba(0,0,0,0)");
-    fctx.globalAlpha = s.a;
-    fctx.fillStyle = g;
-    fctx.beginPath(); fctx.arc(s.x, s.y, s.r, 0, 6.28); fctx.fill();
+    actx.globalAlpha = s.a;
+    actx.fillStyle = g;
+    actx.beginPath(); actx.arc(s.x, s.y, s.r, 0, 6.28); actx.fill();
   }
+  actx.globalAlpha = 1;
+  fctx.clearRect(0,0,innerWidth,innerHeight);
   for (let i=parts.length-1;i>=0;i--){
     const p = parts[i];
     p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
     if (p.life <= 0 || p.y > innerHeight + 70 || p.y < -90){ parts.splice(i,1); continue; }
-    fctx.globalAlpha = Math.max(0, p.life) * (p.ring ? 0.55 : 1);
+    fctx.globalAlpha = Math.max(0, p.life) * (p.ring ? 0.6 : 1);
     if (p.ring){
       fctx.strokeStyle = p.c; fctx.lineWidth = 1.2;
       fctx.beginPath(); fctx.arc(p.x, p.y, p.s, 0, 6.28); fctx.stroke();
@@ -482,7 +502,7 @@ function frame(ts){
 }
 requestAnimationFrame(frame);
 
-let candleParts = null;
+const candle = {};
 (function buildCandle(){
   const svg = $("candle");
   const mk = (tag, attrs, parent) => {
@@ -496,43 +516,89 @@ let candleParts = null;
   mk("stop", {offset:"0", "stop-color":"#fff8ea"}, wg);
   mk("stop", {offset:"0.42", "stop-color":"#f7ecd9"}, wg);
   mk("stop", {offset:"1", "stop-color":"#c9b394"}, wg);
-  const fg = mk("radialGradient", {id:"flameG2", cx:"50%", cy:"72%", r:"62%"}, defs);
+  const fg = mk("radialGradient", {id:"flameGrad", cx:"50%", cy:"74%", r:"64%"}, defs);
   mk("stop", {offset:"0", "stop-color":"#fff8dc"}, fg);
-  mk("stop", {offset:"0.42", "stop-color":"#ffd06a"}, fg);
+  mk("stop", {offset:"0.4", "stop-color":"#ffd06a"}, fg);
   mk("stop", {offset:"0.78", "stop-color":"#ff6b3d"}, fg);
-  mk("stop", {offset:"1", "stop-color":"#ff6b3d00"}, fg);
+  mk("stop", {offset:"1", "stop-color":"rgba(255,107,61,0)"}, fg);
   const hg = mk("linearGradient", {id:"holderG", x1:"0", y1:"0", x2:"1", y2:"0"}, defs);
   mk("stop", {offset:"0", "stop-color":"#8a6a2a"}, hg);
   mk("stop", {offset:"0.45", "stop-color":"#ffd06a"}, hg);
   mk("stop", {offset:"1", "stop-color":"#7a5a1e"}, hg);
-  const glow = mk("circle", {cx:50, cy:60, r:46, fill:"#ffb347", opacity:"0.18", id:"candleGlow"});
-  const wax = mk("rect", {x:32, y:60, width:36, height:150, rx:6, fill:"url(#waxG)", id:"waxBody"});
-  mk("path", {d:"M32 74 q6 10 0 20 q-5 8 0 16", stroke:"#ffffff66", "stroke-width":"2", fill:"none", id:"waxDrip"});
-  const top = mk("ellipse", {cx:50, cy:60, rx:18, ry:5, fill:"#fff8ea", id:"waxTop"});
-  const wick = mk("path", {d:"M50 60 v-9", stroke:"#3a2a1a", "stroke-width":"2.4", "stroke-linecap":"round", id:"wick"});
-  const flameG = mk("g", {id:"flameG"});
-  const flame = mk("path", {d:"M50 24 C60 38 62 46 57 52 C54 56 46 56 43 52 C38 46 40 38 50 24 Z", fill:"url(#flameG2)"}, flameG);
-  mk("ellipse", {cx:50, cy:47, rx:3.4, ry:6, fill:"#fff8dc", opacity:"0.85"}, flameG);
+
+  candle.glow = mk("circle", {cx:50, cy:40, r:46, fill:"#ffb347", opacity:"0.2"});
+  candle.wax = mk("rect", {x:32, y:60, width:36, height:148, rx:6, fill:"url(#waxG)"});
+  candle.drip = mk("path", {d:"M32 72 q6 10 0 20 q-5 8 0 14", stroke:"#ffffff", "stroke-width":"2", fill:"none", opacity:"0.45"});
+  candle.top = mk("ellipse", {cx:50, cy:60, rx:18, ry:5, fill:"#fff8ea"});
+  candle.wick = mk("path", {d:"M50 60 v-9", stroke:"#3a2a1a", "stroke-width":"2.4", "stroke-linecap":"round"});
+  candle.move = mk("g", {});
+  const inner = mk("g", {id:"flameG"}, candle.move);
+  mk("path", {d:"M50 24 C60 38 62 46 57 52 C54 56 46 56 43 52 C38 46 40 38 50 24 Z", fill:"url(#flameGrad)"}, inner);
+  mk("ellipse", {cx:50, cy:47, rx:3.4, ry:6, fill:"#fff8dc", opacity:"0.85"}, inner);
+  candle.flame = inner;
   mk("ellipse", {cx:50, cy:212, rx:30, ry:7, fill:"url(#holderG)"});
   mk("path", {d:"M22 210 q28 10 56 0 l-4 6 q-24 8 -48 0 z", fill:"#8a6a2a"});
-  candleParts = { glow, wax, top, wick, flameG, flame };
 })();
 
 function setCandle(ratio, lit){
-  const h = Math.round(28 + 150*clamp(ratio,0,1));
+  const r = clamp(ratio, 0, 1);
+  const h = Math.round(28 + 150*r);
   const y = 208 - h;
-  candleParts.wax.setAttribute("y", y);
-  candleParts.wax.setAttribute("height", h);
-  candleParts.top.setAttribute("cy", y);
-  candleParts.wick.setAttribute("d", "M50 " + y + " v-9");
-  candleParts.flameG.style.transformOrigin = "50px " + (y - 9) + "px";
-  candleParts.flameG.setAttribute("transform", "translate(0," + (y - 60) + ")");
-  candleParts.glow.setAttribute("cy", y - 14);
-  candleParts.glow.setAttribute("r", 34 + 26*clamp(ratio,0,1));
-  candleParts.glow.setAttribute("opacity", lit ? (0.12 + 0.16*ratio) : 0);
-  candleParts.flameG.classList.toggle("low", ratio < 0.3);
-  candleParts.flameG.classList.toggle("out", !lit);
-  $("waxLabel").textContent = lit ? "ВОСК " + Math.round(ratio*100) + "%" : "СВЕЧА ПОГАСЛА";
+  candle.wax.setAttribute("y", y);
+  candle.wax.setAttribute("height", h);
+  candle.top.setAttribute("cy", y);
+  candle.wick.setAttribute("d", "M50 " + y + " v-9");
+  candle.move.setAttribute("transform", "translate(0," + ((y - 9) - 52) + ")");
+  candle.glow.setAttribute("cy", y - 24);
+  candle.glow.setAttribute("r", (34 + 26*r).toFixed(1));
+  candle.glow.setAttribute("opacity", lit ? (0.12 + 0.16*r).toFixed(3) : "0");
+  candle.drip.setAttribute("d", "M32 " + (y+12) + " q6 10 0 20 q-5 8 0 14");
+  candle.drip.setAttribute("opacity", h > 74 ? "0.45" : "0");
+  candle.flame.classList.toggle("low", r < 0.3);
+  candle.flame.classList.toggle("out", !lit);
+  $("waxLabel").textContent = lit ? "ВОСК " + Math.round(r*100) + "%" : "СВЕЧА ПОГАСЛА";
+}
+
+const flacon = {};
+(function buildFlacon(){
+  const svg = $("flacon");
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  };
+  const defs = mk("defs", {});
+  const gg = mk("linearGradient", {id:"glassG", x1:"0", y1:"0", x2:"1", y2:"1"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#8fd9ff", "stop-opacity":"0.34"}, gg);
+  mk("stop", {offset:"0.5", "stop-color":"#ffffff", "stop-opacity":"0.12"}, gg);
+  mk("stop", {offset:"1", "stop-color":"#8fd9ff", "stop-opacity":"0.28"}, gg);
+  const lg = mk("linearGradient", {id:"liqG", x1:"0", y1:"0", x2:"0", y2:"1"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#ffd06a"}, lg);
+  mk("stop", {offset:"0.55", "stop-color":"#e0913c"}, lg);
+  mk("stop", {offset:"1", "stop-color":"#a8571a"}, lg);
+  const cg = mk("linearGradient", {id:"capG2", x1:"0", y1:"0", x2:"1", y2:"0"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#8a6a2a"}, cg);
+  mk("stop", {offset:"0.45", "stop-color":"#ffd06a"}, cg);
+  mk("stop", {offset:"1", "stop-color":"#7a5a1e"}, cg);
+
+  mk("rect", {x:39, y:9, width:9, height:5, rx:2, fill:"url(#capG2)"});
+  mk("rect", {x:21, y:5, width:19, height:12, rx:3, fill:"url(#capG2)"});
+  mk("rect", {x:24, y:16, width:12, height:12, fill:"#8fd9ff", opacity:"0.28"});
+  mk("rect", {x:12, y:26, width:36, height:58, rx:9, fill:"url(#glassG)", stroke:"#8fd9ff", "stroke-width":"1.4", "stroke-opacity":"0.55"});
+  flacon.liquid = mk("rect", {x:15, y:81, width:30, height:0, rx:6, fill:"url(#liqG)"});
+  flacon.surface = mk("ellipse", {cx:30, cy:81, rx:15, ry:2.4, fill:"#ffe6a8", opacity:"0"});
+  mk("path", {d:"M18 34 q-3 12 0 24", stroke:"#ffffff", "stroke-width":"2.4", opacity:"0.4", fill:"none", "stroke-linecap":"round"});
+  mk("rect", {x:12, y:26, width:36, height:58, rx:9, fill:"none", stroke:"#ffffff", "stroke-width":"0.8", "stroke-opacity":"0.18"});
+})();
+
+function setFlacon(ratio){
+  const r = clamp(ratio, 0, 1);
+  const h = 52*r;
+  flacon.liquid.setAttribute("height", h.toFixed(1));
+  flacon.liquid.setAttribute("y", (81 - h).toFixed(1));
+  flacon.surface.setAttribute("cy", (81 - h).toFixed(1));
+  flacon.surface.setAttribute("opacity", r > 0.04 ? "0.8" : "0");
 }
 
 function showRiddle(fresh, extra){
@@ -545,11 +611,13 @@ if (!isOpenDay){
   $("play").hidden = true;
   $("lockMsg").hidden = false;
   setCandle(1, false);
+  setFlacon(0);
 } else if (!q.has("all") && (daySolved() || isPast)){
   $("play").hidden = true;
   $("lockMsg").hidden = false;
   $("lockMsg").textContent = "Аромат уже собран — все лестницы пройдены ✨ Ниже загадка дня.";
   setCandle(1, true);
+  setFlacon(1);
   showRiddle(false);
 } else {
   startGame();
@@ -557,7 +625,7 @@ if (!isOpenDay){
 
 function startGame(){
   let li = Math.min(prog.unlocked, LEVELS.length-1);
-  let path = [], start = "", goal = "", cur = "", visited = [], changedAt = [];
+  let path = [], start = "", goal = "", cur = "", visited = [];
   let budget = 0, left = 0, hints = 3, hintsUsed = 0, mistakes = 0;
   let sel = null, started = false, done = false, ghost = null;
   let winT = null, badT = null, ghostT = null;
@@ -565,6 +633,7 @@ function startGame(){
   const tilesBox = $("tiles"), keysBox = $("keys"), chainBox = $("chain"), stage = $("stage");
   const setMsg = (t,c) => { const m = $("msg"); m.textContent = t; m.className = c || ""; };
   const minSteps = () => path.length - 1;
+  const steps = () => visited.length - 1;
 
   function stopTimers(){
     if (winT){ clearTimeout(winT); winT = null; }
@@ -611,7 +680,7 @@ function startGame(){
       const b = document.createElement("button");
       b.type = "button";
       b.className = "tile";
-      b.textContent = cur[i];
+      b.appendChild(document.createTextNode(cur[i]));
       const s = document.createElement("s");
       s.textContent = String(i+1);
       b.appendChild(s);
@@ -643,14 +712,19 @@ function startGame(){
       s.className = "link";
       if (i === visited.length-1) s.classList.add("last");
       if (w === goal) s.classList.add("goal");
-      if (i === 0){ s.textContent = w; }
-      else {
+      if (i === 0){
+        s.textContent = w;
+      } else {
         const prev = visited[i-1];
-        let html = "";
         for (let k=0;k<w.length;k++){
-          html += (w[k] !== prev[k]) ? "<em>" + w[k] + "</em>" : w[k];
+          if (w[k] !== prev[k]){
+            const em = document.createElement("em");
+            em.textContent = w[k];
+            s.appendChild(em);
+          } else {
+            s.appendChild(document.createTextNode(w[k]));
+          }
         }
-        s.innerHTML = html;
       }
       chainBox.appendChild(s);
     });
@@ -660,8 +734,7 @@ function startGame(){
       g.textContent = "? " + ghost;
       chainBox.appendChild(g);
     }
-    const steps = visited.length - 1;
-    $("chainStat").textContent = steps + " из " + minSteps() + " нужных · запас " + left;
+    $("chainStat").textContent = steps() + " из " + minSteps() + " нужных · запас " + left;
     chainBox.scrollTop = chainBox.scrollHeight;
   }
 
@@ -670,7 +743,7 @@ function startGame(){
     host.textContent = "";
     const items = [
       ["ЛЕСТНИЦА", (li+1) + "/5", ""],
-      ["ШАГИ", (visited.length-1) + "/" + minSteps(), "g"],
+      ["ШАГИ", steps() + "/" + minSteps(), "g"],
       ["ВОСК", left + "/" + budget, left <= 2 ? "d" : "f"],
       ["ПОДСКАЗКИ", hints, "s"],
       ["ЗВЁЗДЫ", totalStars() + "/15", ""]
@@ -688,6 +761,7 @@ function startGame(){
     $("hint").disabled = hints <= 0 || done || !started;
     $("undo").disabled = visited.length <= 1 || done || !started;
     setCandle(left/budget, !done || cur === goal);
+    setFlacon(steps()/minSteps());
     renderLevels();
   }
 
@@ -740,7 +814,6 @@ function startGame(){
     goal = path[path.length-1];
     cur = start;
     visited = [start];
-    changedAt = [];
     budget = L.budget;
     left = budget;
     hints = 3; hintsUsed = 0; mistakes = 0;
@@ -803,19 +876,19 @@ function startGame(){
     const next = cur.slice(0, i) + ch + cur.slice(i+1);
     if (!DICT.has(next)){ reject("«" + next + "» нет в словаре парфюмера.", i); return; }
     if (visited.indexOf(next) >= 0){ reject("«" + next + "» уже было в цепочке — аромат не ходит по кругу.", i); return; }
-    if (left <= 0){ lose(); return; }
 
     cur = next;
     visited.push(next);
-    changedAt.push(i);
     left--;
     sel = null;
     ghost = null;
+    if (ghostT){ clearTimeout(ghostT); ghostT = null; }
     $("picker").hidden = true;
     renderTiles();
     renderKeys();
     renderChain();
     hud(true);
+
     const t = tilesBox.children[i];
     if (t){
       t.classList.add("changed");
@@ -824,19 +897,20 @@ function startGame(){
       sparks(r.left + r.width/2, r.top + r.height/2, 14, "#ffd06a");
       mist(r.left + r.width/2, r.top + r.height/2, 8, "#e0913c");
     }
+    const fr = $("flacon").getBoundingClientRect();
+    mist(fr.left + fr.width/2, fr.top + fr.height*0.4, 6, "#ffd06a");
     hiss(0.07, 3000, 120);
     tone(523 + visited.length*45, 130, 0, 0.12, "triangle");
     tone(784 + visited.length*45, 90, 0.06, 0.07, "sine");
 
     if (cur === goal){ win(); return; }
     if (left <= 0){ lose(); return; }
-    setMsg("«" + next + "» принято. Осталось воска на " + left + " шагов.", "ok");
+    setMsg("«" + next + "» принято. Воска осталось на " + left + " шагов.", "ok");
   }
 
   function starsFor(){
-    const steps = visited.length - 1;
-    if (steps <= minSteps() && hintsUsed === 0 && mistakes === 0) return 3;
-    if (steps <= minSteps() + 2 && hintsUsed <= 1) return 2;
+    if (steps() <= minSteps() && hintsUsed === 0 && mistakes === 0) return 3;
+    if (steps() <= minSteps() + 2 && hintsUsed <= 1) return 2;
     return 1;
   }
 
@@ -849,33 +923,36 @@ function startGame(){
     $("cap").classList.add("on");
     stage.classList.add("win");
     setTimeout(() => stage.classList.remove("win"), 1000);
-    const steps = visited.length - 1;
     const st = starsFor();
     prog.stars[li] = Math.max(prog.stars[li] || 0, st);
-    if (!prog.best[li] || steps < prog.best[li]) prog.best[li] = steps;
+    if (!prog.best[li] || steps() < prog.best[li]) prog.best[li] = steps();
     if (li + 1 > prog.unlocked) prog.unlocked = Math.min(li+1, LEVELS.length-1);
     saveProg();
     hud(true);
+    setFlacon(1);
     confetti();
     tone(660,150,0,0.15);
     tone(880,150,0.15,0.15);
     tone(1174,190,0.3,0.15);
     tone(1568,330,0.48,0.14);
+    const fr = $("flacon").getBoundingClientRect();
+    spray(fr.right - 4, fr.top + 10, 34);
+    hiss(0.12, 4200, 320);
     const cr = $("candle").getBoundingClientRect();
-    mist(cr.left + cr.width/2, cr.top + cr.height*0.25, 22, "#ffd06a");
+    mist(cr.left + cr.width/2, cr.top + cr.height*0.25, 18, "#ffd06a");
     setMsg("✨ Аромат собран: " + visited.join(" → "), "ok");
     const last = li === LEVELS.length-1;
     winT = setTimeout(() => {
       winT = null;
       const badges = [];
-      if (steps <= minSteps()) badges.push("Короткий путь");
+      if (steps() <= minSteps()) badges.push("Короткий путь");
       if (hintsUsed === 0) badges.push("Без подсказок");
       if (mistakes === 0) badges.push("Ни одного отказа");
-      if (prog.best[li] === steps) badges.push("Лучший результат");
+      if (prog.best[li] === steps()) badges.push("Лучший результат");
       if (last){
         localStorage.setItem("advent_solved_" + DAY, new Date().toISOString());
         overlay(true, "🎄 Флакон полон!",
-          "Пять лестниц пройдены, звёзд " + totalStars() + "/15. Последняя — за " + steps + " шагов при минимуме " + minSteps() + ". Парфюмер отдаёт загадку дня.",
+          "Пять лестниц пройдены, звёзд " + totalStars() + "/15. Последняя — за " + steps() + " шагов при минимуме " + minSteps() + ". Парфюмер отдаёт загадку дня.",
           "🎁 Открыть загадку", () => {
             overlay(false);
             showRiddle(true, "Все пять лестниц, звёзд " + totalStars() + "/15");
@@ -883,10 +960,10 @@ function startGame(){
           }, st, badges, true);
       } else {
         overlay(true, "«" + LEVELS[li].name + "» собрана!",
-          "Шагов " + steps + " при минимуме " + minSteps() + ", воска осталось " + left + ", отказов " + mistakes + ". Дальше цепочка длиннее.",
+          "Шагов " + steps() + " при минимуме " + minSteps() + ", воска осталось " + left + ", отказов " + mistakes + ". Дальше цепочка длиннее.",
           "Следующая лестница →", () => { li++; build(); }, st, badges, true);
       }
-    }, 1000);
+    }, 1100);
   }
 
   function lose(){
@@ -899,10 +976,10 @@ function startGame(){
     sweep(420, 80, 700, 0.15);
     hiss(0.14, 600, 400);
     const cr = $("candle").getBoundingClientRect();
-    mist(cr.left + cr.width/2, cr.top + cr.height*0.2, 18, "#b39ddb");
+    mist(cr.left + cr.width/2, cr.top + cr.height*0.2, 20, "#b39ddb");
     setMsg("Воск растаял весь. Свеча погасла на слове «" + cur + "».", "err");
     overlay(true, "Свеча погасла",
-      "Шагов израсходовано " + (visited.length-1) + ", а короткий путь — " + minSteps() + ". Вот лестница парфюмера: посмотри, где можно было срезать, и попробуй снова.",
+      "Шагов израсходовано " + steps() + ", а короткий путь — " + minSteps() + ". Вот лестница парфюмера: посмотри, где можно было срезать, и попробуй снова.",
       "↻ Зажечь новую", build, null, null, true);
   }
 
@@ -913,20 +990,20 @@ function startGame(){
       if (visited.indexOf(path[k]) >= 0){ idx = k; break; }
     }
     if (idx < 0 || idx >= path.length-1){
-      setMsg("Ты сошла с тропы парфюмера — отмени ход кнопкой «↶ Отменить» и вернись к цепочке.", "warn");
       tone(300, 120, 0, 0.08, "triangle");
+      setMsg("Ты сошла с тропы парфюмера — отмени ход кнопкой «↶ Отменить» и вернись к цепочке.", "warn");
       return;
     }
     const next = path[idx+1];
     hints--; hintsUsed++;
     ghost = next;
-    renderChain();
-    hud();
     let pos = 0;
     for (let k=0;k<cur.length;k++) if (cur[k] !== next[k]) pos = k;
     sel = pos;
     renderTiles();
     renderKeys();
+    renderChain();
+    hud();
     $("picker").hidden = false;
     $("pickerTitle").textContent = "Позиция " + (pos+1) + ": меняем «" + cur[pos] + "»";
     const t = tilesBox.children[pos];
@@ -944,11 +1021,11 @@ function startGame(){
   $("undo").addEventListener("click", () => {
     if (visited.length <= 1 || done || !started) return;
     visited.pop();
-    changedAt.pop();
     cur = visited[visited.length-1];
     left = Math.min(budget, left + 1);
     sel = null;
     ghost = null;
+    if (ghostT){ clearTimeout(ghostT); ghostT = null; }
     $("picker").hidden = true;
     renderTiles();
     renderKeys();
@@ -976,16 +1053,14 @@ function startGame(){
     }
     if (!started || done) return;
     if (e.key === "Escape"){ sel = null; $("picker").hidden = true; renderTiles(); return; }
-    if (e.key >= "1" && e.key <= String(cur.length)){ e.preventDefault(); pick(Number(e.key)-1); return; }
-    if (e.key === "Backspace" || e.key === "z" || e.key === "Z" || e.key === "я" || e.key === "Я"){
-      e.preventDefault(); $("undo").click(); return;
-    }
+    if (e.key.length === 1 && e.key >= "1" && e.key <= String(cur.length)){ e.preventDefault(); pick(Number(e.key)-1); return; }
+    if (e.key === "Backspace" || e.key === "z" || e.key === "Z" || e.key === "я" || e.key === "Я"){ e.preventDefault(); $("undo").click(); return; }
     if (e.key === "h" || e.key === "H" || e.key === "р" || e.key === "Р"){ e.preventDefault(); $("hint").click(); return; }
     if (e.key === "r" || e.key === "R" || e.key === "к" || e.key === "К"){ e.preventDefault(); $("again").click(); return; }
     const ch = e.key.toUpperCase();
     if (ch.length === 1 && ALPH.indexOf(ch) >= 0){
       e.preventDefault();
-      if (sel === null){ pick(0); }
+      if (sel === null) pick(0);
       attempt(ch);
     }
   });
